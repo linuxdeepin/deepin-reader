@@ -1,3 +1,15 @@
+deepin-reader (6.6.6) unstable; urgency=medium
+
+  * chore: add libgmock-dev to build-depends
+  * fix: make Qt5 (mips64el) build link DTK5 and deepin-pdfium5
+  * fix: exclude rofd build-dep on mips64el and sw64
+  * refactor: restore night-mode image masks via PDFium C API
+  * feat(build): update new ofd version support
+  * chore: update version to 6.6.5
+
+ -- xiepengfei <xiepengfei@uniontech.com>  Mon, 30 Nov 2026 15:27:28 +0800
+
+
 deepin-reader (6.6.5) unstable; urgency=medium
 
   * fix: enable N-up printing in preview via paintRequested
