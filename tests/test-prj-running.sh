@@ -52,7 +52,17 @@ set -e
 workdir="${build_path}"
 
 # Reset any stale coverage counters before recapture
-lcov --directory "${workdir}" --zerocounters || true
+# CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
+# 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
+# 因此每一步 lcov/genhtml 都需要带上 --ignore-errors
+# （lcov 1.x 不支持 --ignore-errors，保持原行为）。
+LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
+LCOV_IGN=""
+if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
+    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+fi
+
+lcov $LCOV_IGN --directory "${workdir}" --zerocounters || true
 
 # Re-run tests so .gcda files reflect a clean run
 # If the first run segfaulted, .gcda files won't exist (atexit not called on SIGSEGV).
@@ -88,17 +98,17 @@ fi
 test_exit_code=$((test_exit_code || retest_exit_code))
 
 # Collect coverage data
-lcov -d "${workdir}" -c -o ./coverage.info
+lcov $LCOV_IGN -d "${workdir}" -c -o ./coverage.info
 
 # Keep only reader/htmltopdf sources, drop tests themselves
-lcov --extract ./coverage.info '*/reader/*' '*/htmltopdf/*' -o ./coverage.info
-lcov --remove  ./coverage.info '*/tests/*' -o ./coverage.info
+lcov $LCOV_IGN --extract ./coverage.info '*/reader/*' '*/htmltopdf/*' -o ./coverage.info
+lcov $LCOV_IGN --remove  ./coverage.info '*/tests/*' -o ./coverage.info
 
 # Exclude compiler-generated and unreachable functions (D0Ev, Q_OBJECT tr, env-dependent lambdas)
 python3 "${scriptdir}/exclude_unreachable.py" ./coverage.info ./coverage.info
 
 # Generate HTML report
-genhtml -o ./html ./coverage.info
+genhtml $LCOV_IGN -o ./html ./coverage.info
 
 # Rename main index for downstream tooling
 mv ./html/index.html ./html/cov_deepin-reader.html
