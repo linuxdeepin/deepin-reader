@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -169,6 +169,8 @@ void FileAttrWidget::initCloseBtn()
     closeButton->setFixedSize(QSize(50, 50));
     closeButton->setIconSize(QSize(50, 50));
     connect(closeButton, &DWindowCloseButton::clicked, this, &DAbstractDialog::close);
+    closeButton->setObjectName("CloseButton");
+    closeButton->setAccessibleName("CloseButton");
 
     layout->addWidget(closeButton);
 #ifdef DTKWIDGET_CLASS_DSizeMode
