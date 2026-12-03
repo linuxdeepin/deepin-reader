@@ -62,6 +62,9 @@ void EyeProtectionAction::initWidget(DWidget *parent)
         auto btn = new RoundColorWidget(color, pWidget);
         btn->setAllClickNotify(true);
         btn->setObjectName(QString("eye_%1").arg(i));
+        // AT 自动化依赖 AccessibleName 定位（objectName 不进入 AT-SPI name）；
+        // 取与 objectName 一致的稳定标识，避免随语言/翻译变化破坏用例选择器
+        btn->setAccessibleName(QString("eye_%1").arg(i));
         btn->setFixedSize(QSize(25, 25));
         btn->setToolTip(QCoreApplication::translate("EyeProtection", s_modeNames[i]));
         btn->setSelected(static_cast<int>(curMode) == i);
