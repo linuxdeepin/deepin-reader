@@ -632,3 +632,76 @@ cases:
     selector:
       name: Button_SelectFile
     action: assert_visible
+- id: suite_eye_protection
+  name: 护眼模式 — 四按钮可定位与模式切换
+  status: active
+  annotation:
+    测试界面: 主菜单 — 护眼模式
+    测试功能: 护眼模式4个按钮(eye_0~eye_3) AT-SPI 可定位性与模式切换
+    前置条件: deepin-reader 已打开一个 PDF 文档
+    AT元素引用: eye_0, eye_1, eye_2, eye_3
+    变更驱动: fc7177af
+  steps:
+  - step_type: action
+    description: 打开主菜单
+    action: session_start
+  - step_type: action
+    description: 打开主菜单，使护眼模式按钮可见
+    action: dtk_main_menu
+  - step_type: assert
+    description: eye_0 按钮（无护眼模式）可通过 AT-SPI accessible name 定位
+    element_ref: eye_0
+    selector:
+      name: eye_0
+    action: assert_visible
+  - step_type: action
+    description: 点击 eye_0 按钮，切换到无护眼模式
+    element_ref: eye_0
+    selector:
+      name: eye_0
+    action: click
+  - step_type: assert
+    description: eye_1 按钮（经典护眼模式）可通过 AT-SPI accessible name 定位
+    element_ref: eye_1
+    selector:
+      name: eye_1
+    action: assert_visible
+  - step_type: action
+    description: 点击 eye_1 按钮，切换到经典护眼模式
+    element_ref: eye_1
+    selector:
+      name: eye_1
+    action: click
+  - step_type: assert
+    description: eye_2 按钮（绿色护眼模式）可通过 AT-SPI accessible name 定位
+    element_ref: eye_2
+    selector:
+      name: eye_2
+    action: assert_visible
+  - step_type: action
+    description: 点击 eye_2 按钮，切换到绿色护眼模式
+    element_ref: eye_2
+    selector:
+      name: eye_2
+    action: click
+  - step_type: assert
+    description: eye_3 按钮（夜间护眼模式）可通过 AT-SPI accessible name 定位
+    element_ref: eye_3
+    selector:
+      name: eye_3
+    action: assert_visible
+  - step_type: action
+    description: 点击 eye_3 按钮，切换到夜间护眼模式
+    element_ref: eye_3
+    selector:
+      name: eye_3
+    action: click
+  - step_type: action
+    description: 关闭主菜单
+    action: keyboard_press
+    key: escape
+  - step_type: assert
+    description: 护眼模式切换后应用保持正常响应
+    selector:
+      name: Form_CentralDocPage
+    action: assert_visible
