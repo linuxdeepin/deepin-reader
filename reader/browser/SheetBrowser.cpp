@@ -131,6 +131,7 @@ SheetBrowser::~SheetBrowser()
     // qCDebug(appLog) << "SheetBrowser destructor started";
     disconnect(this, SIGNAL(sigAddHighLightAnnot(BrowserPage *, QString, QColor)), this, SLOT(onAddHighLightAnnot(BrowserPage *, QString, QColor)));
 
+    destroyFindWidget();
     qDeleteAll(m_items);
     // qCDebug(appLog) << "Deleted all browser items, count:" << m_items.count();
 
@@ -2072,9 +2073,22 @@ void SheetBrowser::hideFindWidget()
     qCDebug(appLog) << "hideFindWidget";
     if (!m_findWidget.isNull()) {
         m_findWidget->hide();
+    }
+}
+
+void SheetBrowser::destroyFindWidget()
+{
+    qCDebug(appLog) << "destroyFindWidget";
+    if (!m_findWidget.isNull()) {
+        m_findWidget->hide();
         m_findWidget->deleteLater();
         m_findWidget = nullptr;
     }
+}
+
+bool SheetBrowser::findWidgetActive() const
+{
+    return !m_findWidget.isNull() && m_findWidget->isVisible();
 }
 
 void SheetBrowser::handleSearchStart()

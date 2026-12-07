@@ -2257,6 +2257,49 @@ TEST_F(TestSheetBrowser, testhandlePrepareSearch001)
     delete sheet;
 }
 
+TEST_F(TestSheetBrowser, testFindWidgetLifecycle)
+{
+    QPointer<FindWidget> findWidget;
+
+    m_tester->show();
+    DocSheet *sheet = new DocSheet(Dr::FileType::PDF, "1.pdf", nullptr);
+    m_tester->m_sheet = sheet;
+
+    m_tester->handlePrepareSearch();
+    findWidget = m_tester->m_findWidget;
+    EXPECT_TRUE(m_tester->findWidgetActive());
+
+    m_tester->hideFindWidget();
+    EXPECT_FALSE(m_tester->findWidgetActive());
+
+    m_tester->handlePrepareSearch();
+    EXPECT_TRUE(m_tester->findWidgetActive());
+
+    m_tester->destroyFindWidget();
+    EXPECT_TRUE(m_tester->m_findWidget.isNull());
+    QTest::qWait(0);
+    EXPECT_TRUE(findWidget.isNull());
+
+    delete sheet;
+}
+
+TEST_F(TestSheetBrowser, testFindWidgetDestroyedWithBrowser)
+{
+    QPointer<FindWidget> findWidget;
+
+    {
+        SheetBrowser browser;
+        browser.show();
+        browser.m_findWidget = new FindWidget(&browser);
+        findWidget = browser.m_findWidget;
+        browser.m_findWidget->updatePosition();
+        ASSERT_TRUE(browser.findWidgetActive());
+    }
+
+    QTest::qWait(0);
+    EXPECT_TRUE(findWidget.isNull());
+}
+
 TEST_F(TestSheetBrowser, testhandleSearchStart001)
 {
     Stub s;

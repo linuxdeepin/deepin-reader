@@ -321,9 +321,10 @@ void CentralDocPage::onTabChanged(DocSheet *sheet)
         // 离开当前 sheet 前，保存其阅读状态
         QPointer<DocSheet> prevSheet = qobject_cast<DocSheet *>(m_stackedLayout->currentWidget());
         if (prevSheet && prevSheet != sheet && prevSheet->opened()) {
+            prevSheet->saveCurrentViewState();
+            sheet->operationRef().findWidgetActive = prevSheet->operation().findWidgetActive;
             // 关闭前一个 sheet 的搜索框,防止切换标签后搜索串档
             prevSheet->closeFindWidget();
-            prevSheet->saveCurrentViewState();
         }
 
         m_stackedLayout->setCurrentWidget(sheet);
@@ -560,6 +561,8 @@ void CentralDocPage::setActiveTabByFilePath(const QString &filePath)
             QPointer<DocSheet> prevSheet = qobject_cast<DocSheet *>(m_stackedLayout->currentWidget());
             if (prevSheet && prevSheet != sheet && prevSheet->opened()) {
                 prevSheet->saveCurrentViewState();
+                sheet->operationRef().findWidgetActive = prevSheet->operation().findWidgetActive;
+                prevSheet->closeFindWidget();
             }
             m_stackedLayout->setCurrentWidget(sheet);
             sheet->restoreSavedViewState();

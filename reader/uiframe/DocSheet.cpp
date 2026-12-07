@@ -1918,6 +1918,8 @@ void DocSheet::saveCurrentViewState()
         m_operation.sidebarWidth = m_sidebar->width();
         m_operation.expandedSections = m_sidebar->getExpandedSections();
     }
+    // 保存搜索窗口状态
+    m_operation.findWidgetActive = m_browser ? m_browser->findWidgetActive() : false;
 }
 
 void DocSheet::restoreSavedViewState()
@@ -1948,6 +1950,11 @@ void DocSheet::restoreSavedViewState()
         } else {
             beginRestoreGuard(false);
         }
+    }
+
+    // 恢复搜索窗口：若切换前搜索窗口处于打开状态，为新 sheet 重建 FindWidget
+    if (m_operation.findWidgetActive && m_browser) {
+        prepareSearch();
     }
 }
 

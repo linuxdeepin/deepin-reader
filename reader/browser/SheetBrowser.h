@@ -280,9 +280,21 @@ public:
 
     /**
      * @brief hideFindWidget
-     * 隐藏并销毁搜索框,切换标签页时调用,防止搜索串档
+     * 仅隐藏搜索框(不销毁),切换标签页时调用,防止搜索串档
      */
     void hideFindWidget();
+
+    /**
+     * @brief destroyFindWidget
+     * 隐藏并销毁搜索框,幻灯片等需要彻底释放的场景调用
+     */
+    void destroyFindWidget();
+
+    /**
+     * @brief findWidgetActive
+     * 返回搜索框是否存在且可见
+     */
+    bool findWidgetActive() const;
 
     /**
      * @brief jumpToNextSearchResult

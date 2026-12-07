@@ -52,6 +52,8 @@ struct SheetOperation {
     bool sidebarWidthChanged    = false;
     // 滚动位置（纵向偏移比例 0.0~1.0）
     float scrollPosition        = 0.0f;
+    // 搜索窗口是否处于打开状态（标签页切换时保存/恢复）
+    bool findWidgetActive       = false;
     // 目录树展开节点标题路径列表（如 ["1.概述", "1.概述/1.1 背景"]）
     QStringList expandedSections;
 };
@@ -76,6 +78,7 @@ class DocSheet : public Dtk::Widget::DSplitter
     friend class SheetSidebar;
     friend class SheetBrowser;
     friend class Database;
+    friend class CentralDocPage;
 public:
     explicit DocSheet(const Dr::FileType &fileType, const QString &filePath, QWidget *parent = nullptr);
 
