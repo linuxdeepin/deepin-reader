@@ -14,6 +14,7 @@
 #include <QImage>
 #include <QProcess>
 #include <QTemporaryDir>
+#include <QBuffer>
 
 #include <algorithm>
 #include <future>
@@ -856,6 +857,61 @@ TEST_F(TestOfdModel, loadBrokenFile)
     std::unique_ptr<OfdDocument> doc(OfdDocument::loadDocument(brokenPath, error));
     EXPECT_EQ(doc, nullptr);
     EXPECT_EQ(error, Document::FileError);
+}
+
+
+// PMS: https://pms.uniontech.com/bug-view-386033.html
+// Bug: 扫描管理器中扫描格式保存为ofd格式的文件，无法用文档查看器打开
+// Scanner-produced OFD files open but pages fail to load (FileDamaged),
+// showing "请检查文件是否损坏". Root cause: scanner OFD files omit PageArea
+// in both document CommonData and page Area; rofd cannot load pages without
+// any page area, causing page() to return nullptr → FileDamaged.
+TEST(OfdApi, BUG386033_ScannerOfdWithoutPageArea)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    // Create a scanner-style OFD: document opens (valid OFD.xml + Document.xml),
+    // but pages cannot load because neither the document CommonData nor the
+    // page itself declares a PageArea. Scanners that save scanned images as
+    // OFD often omit page geometry, assuming it is implicit from image size.
+    QMap<QString, QByteArray> entries = {
+        {"OFD.xml", "<OFD><DocBody><DocInfo><DocID>scanner-ofd</DocID>"
+            "</DocInfo><DocRoot>Document.xml</DocRoot></DocBody></OFD>"},
+        {"Document.xml", "<Document><CommonData><MaxUnitID>5</MaxUnitID></CommonData>"
+            "<Pages><Page ID=\"1\" BaseLoc=\"Page.xml\"/></Pages></Document>"},
+        {"Page.xml", "<Page><Content><Layer ID=\"1\"/></Content></Page>"}
+    };
+
+    for (auto it = entries.cbegin(); it != entries.cend(); ++it) {
+        QFile file(dir.filePath(it.key()));
+        if (!file.open(QIODevice::WriteOnly) || file.write(it.value()) != it.value().size())
+            FAIL() << "Failed to write fixture entry: " << it.key().toStdString();
+    }
+
+    QProcess archive;
+    archive.setWorkingDirectory(dir.path());
+    archive.start(QStringLiteral("cmake"), {"-E", "tar", "cf", "scanner.ofd",
+        "--format=zip", "OFD.xml", "Document.xml", "Page.xml"});
+    ASSERT_TRUE(archive.waitForFinished()) << "cmake -E tar timed out";
+    ASSERT_EQ(archive.exitCode(), 0) << "cmake -E tar failed";
+
+    const QString path = dir.filePath("scanner.ofd");
+
+    // Step 1: Document should open — the OFD structure is valid enough to parse
+    Document::Error error = Document::NoError;
+    std::unique_ptr<OfdDocument> doc(OfdDocument::loadDocument(path, error));
+    ASSERT_NE(doc, nullptr) << "Scanner OFD document should open";
+    EXPECT_EQ(error, Document::NoError);
+    ASSERT_GT(doc->pageCount(), 0) << "Scanner OFD should declare at least one page";
+
+    // Step 2: Page should load — but the bug causes it to fail because neither
+    // the document nor the page declares a PageArea. In the full app this
+    // triggers FileDamaged → "请检查文件是否损坏".
+    // This assertion FAILS, reproducing PMS 386033.
+    std::unique_ptr<Page> page(doc->page(0));
+    EXPECT_NE(page, nullptr) << "BUG386033: scanner OFD page fails to load "
+                                "(no PageArea) — reproduces '请检查文件是否损坏'";
 }
 
 #endif // OFD_SUPPORT_ENABLED
