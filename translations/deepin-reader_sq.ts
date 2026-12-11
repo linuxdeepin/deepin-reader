@@ -945,7 +945,7 @@
     <message>
         <location filename="../batch-print/errormessages.cpp" line="35"/>
         <source>Batch Print</source>
-        <translation type="unfinished"/>
+        <translation>Shtypje Në Masë</translation>
     </message>
     <message numerus="yes">
         <location filename="../batch-print/errormessages.cpp" line="40"/>
@@ -965,7 +965,7 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation type="unfinished"/>
+        <translation>Shtypni heshtazi në masë dokumente</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
