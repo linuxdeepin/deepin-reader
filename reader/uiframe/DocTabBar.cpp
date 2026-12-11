@@ -12,12 +12,15 @@
 #include <DPlatformWindowHandle>
 
 #include <QMimeData>
+#include <QMouseEvent>
 #include <QDir>
 #include <QTimer>
 #include <QUuid>
 #include <QWindow>
 #include <QLayout>
 #include <QTabBar>
+
+#include <utility>
 
 DocTabBar::DocTabBar(QWidget *parent)
     : DTabBar(parent)
@@ -30,6 +33,7 @@ DocTabBar::DocTabBar(QWidget *parent)
     QTabBar *innerTabBar = findChild<QTabBar *>();
     if (innerTabBar) {
         innerTabBar->setExpanding(false);
+        innerTabBar->installEventFilter(this);
     }
 
     this->setTabsClosable(true);
@@ -189,6 +193,35 @@ QMimeData *DocTabBar::createMimeDataFromTab(int index, const QStyleOptionTab &) 
 
     qCDebug(appLog) << "DocTabBar::createMimeDataFromTab end";
     return mimeData;
+}
+
+bool DocTabBar::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() != QEvent::MouseButtonPress && event->type() != QEvent::MouseButtonRelease)
+        return DTabBar::eventFilter(watched, event);
+
+    auto *mouseEvent = static_cast<QMouseEvent *>(event);
+    auto *tabBar = qobject_cast<QTabBar *>(watched);
+    if (!tabBar || mouseEvent->button() != Qt::MiddleButton)
+        return DTabBar::eventFilter(watched, event);
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    const QPoint pos = mouseEvent->position().toPoint();
+#else
+    const QPoint pos = mouseEvent->pos();
+#endif
+    const int index = tabBar->rect().contains(pos) ? tabBar->tabAt(pos) : -1;
+    const QString tabId = tabData(index).toString();
+
+    if (event->type() == QEvent::MouseButtonPress) {
+        m_middlePressedTabId = tabId;
+    } else {
+        const QString pressedTabId = std::exchange(m_middlePressedTabId, QString());
+        if (!pressedTabId.isEmpty() && pressedTabId == tabId)
+            onTabCloseRequested(index);
+    }
+
+    return true;
 }
 
 void DocTabBar::insertFromMimeDataOnDragEnter(int index, const QMimeData *source)

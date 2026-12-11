@@ -379,6 +379,9 @@ public slots:
     void onUpdateTabLabelText();
 
 private:
+    bool saveSheet(DocSheet *sheet);
+    bool saveAsSheet(DocSheet *sheet);
+
     QPointer<DocSheet>  m_magniferSheet = nullptr;
     DLabel              *m_tabLabel = nullptr;
     QStackedLayout      *m_stackedLayout = nullptr;

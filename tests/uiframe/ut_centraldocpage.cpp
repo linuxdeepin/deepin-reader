@@ -197,7 +197,7 @@ bool saveAsCurrent_stub_true()
     return true;
 }
 
-bool saveAsCurrent_stub_false()
+static bool saveAsSheet_stub_false(CentralDocPage *, DocSheet *)
 {
     g_funcName = __FUNCTION__;
     return false;
@@ -305,6 +305,11 @@ static bool saveCurrent_stub()
     return true;
 }
 
+static bool saveSheet_stub(CentralDocPage *, DocSheet *)
+{
+    return true;
+}
+
 static void handleBlockShutdown_stub()
 {
     g_funcName = __FUNCTION__;
@@ -359,6 +364,13 @@ void zoomout_stub()
 bool saveAsData_stub(QString)
 {
     g_funcName = __FUNCTION__;
+    return true;
+}
+
+static QString g_savedSourcePath;
+static bool captureSaveAsSource(DocSheet *sheet, QString)
+{
+    g_savedSourcePath = sheet->filePath();
     return true;
 }
 
@@ -826,7 +838,7 @@ TEST_F(TestCentralDocPage, UT_CentralDocPage_closeSheet_002)
 {
     Stub s;
     s.set(ADDR(SaveDialog, showExitDialog), showExitDialog_stub_2);
-    s.set(ADDR(CentralDocPage, saveAsCurrent), saveAsCurrent_stub_false);
+    s.set(ADDR(CentralDocPage, saveAsSheet), saveAsSheet_stub_false);
 
     QString strPath = UTSOURCEDIR;
     strPath += "/files/normal.docx";
@@ -836,7 +848,7 @@ TEST_F(TestCentralDocPage, UT_CentralDocPage_closeSheet_002)
 
     g_funcName.clear();
     EXPECT_FALSE(m_tester->closeSheet(sheet, true));
-    EXPECT_TRUE(g_funcName == "saveAsCurrent_stub_false");
+    EXPECT_TRUE(g_funcName == "saveAsSheet_stub_false");
 
     delete sheet;
 }
@@ -845,17 +857,24 @@ TEST_F(TestCentralDocPage, UT_CentralDocPage_closeSheet_003)
 {
     Stub s;
     s.set(ADDR(SaveDialog, showExitDialog), showExitDialog_stub_2);
-    s.set(ADDR(CentralDocPage, saveAsCurrent), saveAsCurrent_stub_true);
+    s.set(ADDR(QFileDialog, getSaveFileName), getSaveFileName_stub1);
+    s.set(ADDR(DocSheet, saveAsData), captureSaveAsSource);
+
+    auto *current = new DocSheet(Dr::PDF, QStringLiteral(UTSOURCEDIR "/files/normal.pdf"), m_tester);
+    m_tester->m_stackedLayout->addWidget(current);
 
     QString strPath = UTSOURCEDIR;
     strPath += "/files/normal.docx";
     DocSheet *sheet = new DocSheet(Dr::FileType::PDF, strPath, nullptr);
     sheet->m_documentChanged = true;
     sheet->m_fileType = Dr::DOCX;
+    m_tester->m_stackedLayout->addWidget(sheet);
+    ASSERT_EQ(m_tester->getCurSheet(), current);
 
-    g_funcName.clear();
+    g_savedSourcePath.clear();
     EXPECT_TRUE(m_tester->closeSheet(sheet, true));
-    EXPECT_TRUE(g_funcName == "saveAsCurrent_stub_true");
+    EXPECT_EQ(g_savedSourcePath, strPath);
+    EXPECT_EQ(m_tester->getCurSheet(), current);
 }
 
 TEST_F(TestCentralDocPage, UT_CentralDocPage_closeSheet_004)
@@ -1045,7 +1064,7 @@ TEST_F(TestCentralDocPage, UT_CentralDocPage_saveAsCurrent_003)
 {
     Stub s;
     s.set(ADDR(CentralDocPage, getCurSheet), getCurSheet_stub);
-    s.set(ADDR(CentralDocPage, saveCurrent), saveCurrent_stub);
+    s.set(ADDR(CentralDocPage, saveSheet), saveSheet_stub);
     s.set(ADDR(CentralDocPage, handleBlockShutdown), handleBlockShutdown_stub);
     s.set(ADDR(DocSheet, saveAsData), saveAsData_stub);
     typedef int (*fptr)(DDialog *);
