@@ -174,6 +174,8 @@ private slots:
     void onTabCloseRequested(int index);
 
 protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
     /**
      * @brief createMimeDataFromTab
      * 移动前获取标签需要被传出的数据
@@ -212,6 +214,7 @@ protected:
     void resizeEvent(QResizeEvent *e) override;
 
 private:
+    QString m_middlePressedTabId;
     int m_delayIndex = -1;
     QTimer *m_intervalTimer = nullptr;
 };

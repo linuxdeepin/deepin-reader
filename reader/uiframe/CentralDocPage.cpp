@@ -426,7 +426,7 @@ bool CentralDocPage::closeSheet(DocSheet *sheet, bool needToBeSaved)
             //docx的保存将会当做另存为处理
             if (Dr::DOCX == sheet->fileType()) {
                 qCInfo(appLog) << "Dr::DOCX == sheet->fileType()";
-                if (!saveAsCurrent())
+                if (!saveAsSheet(sheet))
                     return false;
             } else {
                 qCInfo(appLog) << "Dr::DOCX != sheet->fileType()";
@@ -571,8 +571,11 @@ void CentralDocPage::setActiveTabByFilePath(const QString &filePath)
 bool CentralDocPage::saveCurrent()
 {
     qCDebug(appLog) << "Attempting to save current document";
-    DocSheet *sheet = qobject_cast<DocSheet *>(m_stackedLayout->currentWidget());
+    return saveSheet(getCurSheet());
+}
 
+bool CentralDocPage::saveSheet(DocSheet *sheet)
+{
     if (nullptr == sheet) {
         qCWarning(appLog) << "No current sheet to save";
         return false;
@@ -584,17 +587,17 @@ bool CentralDocPage::saveCurrent()
 
     //docx的保存将会当做另存为处理
     if (Dr::DOCX == sheet->fileType()) {
-        return saveAsCurrent();
+        return saveAsSheet(sheet);
     }
 
     if (!sheet->saveData()) {
-        showTips(m_stackedLayout->currentWidget(), tr("Save failed"), 1);
+        showTips(sheet, tr("Save failed"), 1);
         return false;
     }
 
     sigCurSheetChanged(sheet);
 
-    showTips(m_stackedLayout->currentWidget(), tr("Saved successfully"));
+    showTips(sheet, tr("Saved successfully"));
 
     qCInfo(appLog) << "saveCurrent end, return true";
     return true;
@@ -603,8 +606,11 @@ bool CentralDocPage::saveCurrent()
 bool CentralDocPage::saveAsCurrent()
 {
     qCDebug(appLog) << "Attempting to save current document as...";
-    DocSheet *sheet = getCurSheet();
+    return saveAsSheet(getCurSheet());
+}
 
+bool CentralDocPage::saveAsSheet(DocSheet *sheet)
+{
     if (nullptr == sheet)
         return false;
 
@@ -649,7 +655,7 @@ bool CentralDocPage::saveAsCurrent()
     // 当源文件和目标文件(非docx格式)相同时，走保存的逻辑
     if (showFilePath == saveFilePath && Dr::DOCX != sheet->fileType()) {
         qCInfo(appLog) << "showFilePath == saveFilePath && Dr::DOCX != sheet->fileType()";
-        ret = saveCurrent();
+        ret = saveSheet(sheet);
         handleBlockShutdown();
     } else {
         qCInfo(appLog) << "showFilePath != saveFilePath || Dr::DOCX == sheet->fileType()";

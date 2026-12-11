@@ -11,6 +11,7 @@
 #include "stub.h"
 
 #include <QTest>
+#include <QTabBar>
 #include <QListView>
 #include <QPainter>
 #include <QMimeData>
@@ -214,6 +215,48 @@ TEST_F(UT_DocTabBar, UT_DocTabBar_onTabCloseRequestedValid)
     m_tester->onTabCloseRequested(0);
     EXPECT_TRUE(sigReceived);
     delete sheet;
+}
+
+TEST_F(UT_DocTabBar, middleClickClosesTheClickedTab)
+{
+    auto *first = new DocSheet(Dr::PDF, QStringLiteral(UTSOURCEDIR "/files/1.pdf"), m_tester);
+    auto *second = new DocSheet(Dr::PDF, QStringLiteral(UTSOURCEDIR "/files/2.pdf"), m_tester);
+    m_tester->resize(500, 40);
+    m_tester->insertSheet(first);
+    m_tester->insertSheet(second);
+    m_tester->setPendingActiveFile(first->filePath());
+    m_tester->show();
+    QCoreApplication::processEvents();
+    m_tester->setCurrentIndex(0);
+
+    auto *tabBar = m_tester->findChild<QTabBar *>();
+    ASSERT_NE(tabBar, nullptr);
+    const QPoint firstTab = tabBar->tabRect(0).center();
+    const QPoint secondTab = tabBar->tabRect(1).center();
+    ASSERT_EQ(tabBar->tabAt(firstTab), 0);
+    ASSERT_EQ(tabBar->tabAt(secondTab), 1);
+
+    QList<DocSheet *> closeRequests;
+    QObject::connect(m_tester, &DocTabBar::sigTabClosed, m_tester, [&](DocSheet *sheet) {
+        closeRequests.append(sheet);
+        m_tester->removeSheet(sheet);
+    });
+
+    QTest::mouseClick(tabBar, Qt::RightButton, Qt::NoModifier, secondTab);
+    EXPECT_TRUE(closeRequests.isEmpty());
+
+    QTest::mousePress(tabBar, Qt::MiddleButton, Qt::NoModifier, secondTab);
+    EXPECT_TRUE(closeRequests.isEmpty());
+    EXPECT_EQ(m_tester->currentIndex(), 0);
+    QTest::mouseRelease(tabBar, Qt::MiddleButton, Qt::NoModifier, firstTab);
+    EXPECT_TRUE(closeRequests.isEmpty());
+
+    QTest::mouseClick(tabBar, Qt::MiddleButton, Qt::NoModifier, secondTab);
+    ASSERT_EQ(closeRequests.size(), 1);
+    EXPECT_EQ(closeRequests.first(), second);
+    ASSERT_EQ(m_tester->count(), 1);
+    EXPECT_EQ(m_tester->getSheets(), QList<DocSheet *>{first});
+    EXPECT_EQ(m_tester->currentIndex(), 0);
 }
 
 TEST_F(UT_DocTabBar, UT_DocTabBar_onTabCloseRequestedThrottle)
