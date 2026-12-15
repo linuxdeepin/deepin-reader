@@ -251,49 +251,49 @@
 <context>
     <name>CentralDocPage</name>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="215"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="214"/>
         <source>The format is not supported</source>
         <translation>بۇ ھۆججەتنىڭ فورماتىنى قوللىمايدۇ</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="258"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
         <translation>ئېچىش مەغلۇب بولدى</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="260"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
         <source>Please check if the file is damaged</source>
         <translation>ھۆججەتنىڭ بۇزۇلغان-بۇزۇلمىغانلىقىنى تەكشۈرۈڭ</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="262"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
         <translation>ئايلاندۇرۇش مەغلۇب بولدى، ھۆججەتنىڭ بۇزۇلغان-بۇزۇلمىغانلىقىنى تەكشۈرۈڭ</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="483"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
         <source>Save failed</source>
         <translation>ساقلانمىدى</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="489"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="493"/>
         <source>Saved successfully</source>
         <translation>ساقلاندى</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="507"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="511"/>
         <source>Save as</source>
         <translation>باشقا يەرگە ساقلاش</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="516"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="526"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="520"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="530"/>
         <source>Invalid file name</source>
         <translation>ئۈنۈملۈك ھۆججەت نامى كىرگۈرۈڭ</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="518"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="528"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="522"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="532"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>ھەئە</translation>
@@ -320,20 +320,20 @@
 <context>
     <name>DocSheet</name>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="320"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="348"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="330"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="358"/>
         <source>The bookmark has been removed</source>
         <translation>خەتكۈچ ئۆچۈرۈلدى</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="529"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="544"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="609"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="624"/>
         <source>Please select the text</source>
         <translation>تېكىستنى تاللاڭ</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="594"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="603"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="674"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="683"/>
         <source>The annotation has been removed</source>
         <translation>ئىزاھات ئۆچۈرۈلدى</translation>
     </message>
