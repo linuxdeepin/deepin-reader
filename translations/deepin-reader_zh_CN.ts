@@ -251,49 +251,49 @@
 <context>
     <name>CentralDocPage</name>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="215"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="214"/>
         <source>The format is not supported</source>
         <translation>不支持该文件格式</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="258"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
         <translation>打开失败</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="260"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
         <source>Please check if the file is damaged</source>
         <translation>请检查文件是否损坏</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="262"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
         <translation>转换失败，请检查文件是否损坏</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="483"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
         <source>Save failed</source>
         <translation>保存失败</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="489"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="493"/>
         <source>Saved successfully</source>
         <translation>保存成功</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="507"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="511"/>
         <source>Save as</source>
         <translation>另存为</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="516"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="526"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="520"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="530"/>
         <source>Invalid file name</source>
         <translation>请输入有效的文件名</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="518"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="528"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="522"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="532"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>确 定</translation>
@@ -320,20 +320,20 @@
 <context>
     <name>DocSheet</name>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="320"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="348"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="330"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="358"/>
         <source>The bookmark has been removed</source>
         <translation>已删除书签</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="529"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="544"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="609"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="624"/>
         <source>Please select the text</source>
         <translation>请选择文本</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="594"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="603"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="674"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="683"/>
         <source>The annotation has been removed</source>
         <translation>已删除注释</translation>
     </message>

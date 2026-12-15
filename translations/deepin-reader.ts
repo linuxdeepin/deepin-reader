@@ -251,49 +251,49 @@
 <context>
     <name>CentralDocPage</name>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="215"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="214"/>
         <source>The format is not supported</source>
         <translation>The format is not supported</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="258"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
         <translation>Open failed</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="260"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
         <source>Please check if the file is damaged</source>
         <translation>Please check if the file is damaged</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="262"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
         <translation>Conversion failed, please check if the file is damaged</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="483"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
         <source>Save failed</source>
         <translation>Save failed</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="489"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="493"/>
         <source>Saved successfully</source>
         <translation>Saved successfully</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="507"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="511"/>
         <source>Save as</source>
         <translation>Save as</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="516"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="526"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="520"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="530"/>
         <source>Invalid file name</source>
         <translation>Invalid file name</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="518"/>
-        <location filename="../reader/uiframe/CentralDocPage.cpp" line="528"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="522"/>
+        <location filename="../reader/uiframe/CentralDocPage.cpp" line="532"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>OK</translation>
@@ -320,20 +320,20 @@
 <context>
     <name>DocSheet</name>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="320"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="348"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="330"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="358"/>
         <source>The bookmark has been removed</source>
         <translation>The bookmark has been removed</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="529"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="544"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="609"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="624"/>
         <source>Please select the text</source>
         <translation>Please select the text</translation>
     </message>
     <message>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="594"/>
-        <location filename="../reader/uiframe/DocSheet.cpp" line="603"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="674"/>
+        <location filename="../reader/uiframe/DocSheet.cpp" line="683"/>
         <source>The annotation has been removed</source>
         <translation>The annotation has been removed</translation>
     </message>
