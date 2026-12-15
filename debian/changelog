@@ -1,3 +1,17 @@
+deepin-reader (6.6.7) unstable; urgency=medium
+
+  * chore: Update version to 6.6.7
+  * feat: close document tabs with middle click
+  * test: add BUG386033 scanner OFD regression test
+  * [skip CI] Translate deepin-reader.ts in sv
+  * fix: add AccessibleName for FileAttrWidget close button
+  * feat: add accessible names for eye protection buttons
+  * fix(ut): suppress lcov 2.x unused error for extract patterns
+  * chore: update SPDX copyright/license headers for CI check
+  * fix(test): add lcov 2.x version-gated --ignore-errors for coverage scripts
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Tue, 15 Dec 2026 21:22:27 +0800
+
 deepin-reader (6.6.6) unstable; urgency=medium
 
   * chore: add libgmock-dev to build-depends

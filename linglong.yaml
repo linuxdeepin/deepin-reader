@@ -7,7 +7,7 @@ version: "1"
 package:
   id: org.deepin.reader
   name: "deepin-reader"
-  version: 6.6.6.1
+  version: 6.6.7.1
   kind: app
   description: |
     reader for deepin os.
@@ -18,7 +18,7 @@ runtime: org.deepin.runtime.dtk/6.7.0
 sources:
   - kind: git
     url:  https://github.com/linuxdeepin/rofd.git
-    commit: af6d562a649df85487e91b88375894a6049ad4de
+    commit: 04657637d19e8c06141a12d522d9237e04d90561
   - kind: git
     url:  https://github.com/linuxdeepin/deepin-pdfium.git
     commit: d9e73d2c1440e4a47fc0f76e1b97dc671f9a8adf
