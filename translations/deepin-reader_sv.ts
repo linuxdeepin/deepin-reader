@@ -9,7 +9,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="43"/>
         <source>Document Viewer is a tool for reading document files, supporting %1.</source>
-        <translation>Dokumentvisare är ett verktyg för att läsa dokumentfiler och stöder %1.</translation>
+        <translation>Dokumentvisaren är ett verktyg för att läsa dokumentfiler och stöder %1.</translation>
     </message>
 </context>
 <context>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="34"/>
         <source>Restored to last reading position</source>
-        <translation>Återställd till senaste läsposition</translation>
+        <translation>Återgick till den senaste läspositionen</translation>
     </message>
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="55"/>
@@ -965,7 +965,7 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation>Skriv ut dokument i batch utan dialog</translation>
+        <translation>Skriv ut flera dokument utan dialogruta</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
@@ -988,7 +988,7 @@
     <message>
         <location filename="../reader/main.cpp" line="66"/>
         <source>Document File Path.</source>
-        <translation>Dokumentets filsökväg.</translation>
+        <translation>Dokumentets sökväg.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="67"/>
