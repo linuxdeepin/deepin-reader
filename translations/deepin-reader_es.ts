@@ -965,12 +965,12 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation type="unfinished"/>
+        <translation>Imprimir documentos por lotes de forma silenciosa</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
         <source>Document files to print</source>
-        <translation type="unfinished"/>
+        <translation>Archivos de documentos para imprimir</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="43"/>
