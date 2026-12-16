@@ -9,6 +9,7 @@
 
 #include <QByteArray>
 #include <QFile>
+#include <QStringList>
 #include <QFileInfo>
 #include <QPolygonF>
 #include <QXmlStreamReader>
@@ -378,6 +379,161 @@ double getCharWidthFromFont(const QString &filePath, const QString &fontUri,
     return width;
 }
 
+// 归一化 OPC 部件路径：去前导斜杠、反斜杠转正斜杠、折叠 . 与 ..
+QString normalizePackagePath(const QString &path)
+{
+    QString p = path;
+    p.replace(QLatin1Char('\\'), QLatin1Char('/'));
+    QStringList parts;
+    for (const QString &seg : p.split(QLatin1Char('/'), Qt::SkipEmptyParts)) {
+        if (seg == QLatin1String("."))
+            continue;
+        if (seg == QLatin1String("..")) {
+            if (!parts.isEmpty())
+                parts.removeLast();
+            continue;
+        }
+        parts.append(seg);
+    }
+    return parts.join(QLatin1Char('/'));
+}
+
+// 将 target 相对 basePart 所在目录解析为包根路径
+QString resolvePartPath(const QString &basePart, const QString &target)
+{
+    if (target.startsWith(QLatin1Char('/')))
+        return normalizePackagePath(target);
+
+    const int slash = basePart.lastIndexOf(QLatin1Char('/'));
+    const QString baseDir = (slash >= 0) ? basePart.left(slash) : QString();
+    QString combined = baseDir.isEmpty() ? target : (baseDir + QLatin1Char('/') + target);
+    return normalizePackagePath(combined);
+}
+
+// 解析关系文件（.rels）中指定 Type 后缀的 Target
+QString readRelationshipTarget(const QByteArray &relsXml, const QString &typeSuffix)
+{
+    QXmlStreamReader xml(relsXml);
+    while (!xml.atEnd() && !xml.hasError()) {
+        if (xml.readNext() == QXmlStreamReader::StartElement &&
+            xml.name().toString().compare(QLatin1String("Relationship"), Qt::CaseInsensitive) == 0) {
+            const QString type = xml.attributes().value(QLatin1String("Type")).toString();
+            if (type.endsWith(typeSuffix, Qt::CaseInsensitive)) {
+                return xml.attributes().value(QLatin1String("Target")).toString();
+            }
+        }
+    }
+    return QString();
+}
+
+// 解析 FixedDocument（.fdoc）中所有 PageContent 的 Source，按文档顺序返回
+QStringList readFixedPageSources(const QByteArray &fdocXml)
+{
+    QStringList sources;
+    QXmlStreamReader xml(fdocXml);
+    while (!xml.atEnd() && !xml.hasError()) {
+        if (xml.readNext() == QXmlStreamReader::StartElement &&
+            xml.name().toString().compare(QLatin1String("PageContent"), Qt::CaseInsensitive) == 0) {
+            const QString source = xml.attributes().value(QLatin1String("Source")).toString();
+            if (!source.isEmpty())
+                sources.append(source);
+        }
+    }
+    return sources;
+}
+
+// 从 zip 中读取指定条目内容（条目名大小写/前导斜杠归一化）
+QByteArray readZipEntry(const QString &filePath, const QString &entryPath, qint64 maxSize)
+{
+    if (filePath.isEmpty() || entryPath.isEmpty())
+        return QByteArray();
+
+    struct archive *a = archive_read_new();
+    if (!a)
+        return QByteArray();
+    archive_read_support_format_zip(a);
+    archive_read_support_format_all(a);
+
+    const QByteArray utf8Path = QFile::encodeName(filePath);
+    if (archive_read_open_filename(a, utf8Path.constData(), 10240) != ARCHIVE_OK) {
+        archive_read_free(a);
+        return QByteArray();
+    }
+
+    const QString normalizedTarget = normalizePackagePath(entryPath);
+    QByteArray result;
+    struct archive_entry *entry = nullptr;
+    while (archive_read_next_header(a, &entry) == ARCHIVE_OK) {
+        const QString entryName = normalizePackagePath(QString::fromUtf8(archive_entry_pathname(entry)));
+        if (entryName == normalizedTarget) {
+            const la_int64_t size = archive_entry_size(entry);
+            if (size > 0 && (maxSize <= 0 || size < maxSize)) {
+                result.resize(static_cast<int>(size));
+                const la_ssize_t readSize = archive_read_data(a, result.data(), size);
+                if (readSize != size)
+                    result.clear();
+            }
+            break;
+        }
+        archive_read_data_skip(a);
+    }
+
+    archive_read_free(a);
+    return result;
+}
+
+// 解析 XPS 包，按 FixedDocument 中 PageContent 顺序返回页面部件路径。
+// 支持自定义页名（如 Pages/custom-page-1.fpage），不依赖硬编码路径。
+QStringList resolveFixedPagePaths(const QString &filePath)
+{
+    QStringList pagePaths;
+    if (filePath.isEmpty())
+        return pagePaths;
+
+    // 1. _rels/.rels -> fixedrepresentation -> FixedDocSeq.fdseq
+    QString fdseqPath;
+    const QByteArray rootRels = readZipEntry(filePath, QStringLiteral("_rels/.rels"), 4 * 1024 * 1024);
+    if (!rootRels.isEmpty()) {
+        const QString target = readRelationshipTarget(rootRels, QStringLiteral("/fixedrepresentation"));
+        if (!target.isEmpty())
+            fdseqPath = resolvePartPath(QString(), target);
+    }
+    if (fdseqPath.isEmpty())
+        fdseqPath = QStringLiteral("FixedDocSeq.fdseq");
+
+    // 2. FixedDocSeq.fdseq -> DocumentReference Source
+    const QByteArray fdseqXml = readZipEntry(filePath, fdseqPath, 4 * 1024 * 1024);
+    QString fdocPath;
+    if (!fdseqXml.isEmpty()) {
+        QXmlStreamReader xml(fdseqXml);
+        while (!xml.atEnd() && !xml.hasError()) {
+            if (xml.readNext() == QXmlStreamReader::StartElement &&
+                xml.name().toString().compare(QLatin1String("DocumentReference"), Qt::CaseInsensitive) == 0) {
+                const QString source = xml.attributes().value(QLatin1String("Source")).toString();
+                if (!source.isEmpty()) {
+                    fdocPath = resolvePartPath(fdseqPath, source);
+                    break;
+                }
+            }
+        }
+    }
+    if (fdocPath.isEmpty())
+        fdocPath = QStringLiteral("Documents/1/FixedDoc.fdoc");
+
+    // 3. FixedDoc.fdoc -> PageContent Source（可多个，按页面顺序）
+    const QByteArray fdocXml = readZipEntry(filePath, fdocPath, 8 * 1024 * 1024);
+    if (fdocXml.isEmpty())
+        return pagePaths;
+
+    const QStringList sources = readFixedPageSources(fdocXml);
+    for (const QString &source : sources) {
+        const QString resolved = resolvePartPath(fdocPath, source);
+        if (!resolved.isEmpty())
+            pagePaths.append(resolved);
+    }
+    return pagePaths;
+}
+
 } // anonymous namespace
 
 namespace deepin_reader {
@@ -497,65 +653,24 @@ QByteArray XpsTextExtractor::readFixedPageFromZip(const QString &filePath, int p
         return QByteArray();
     }
 
-    struct archive *a = archive_read_new();
-    struct archive_entry *entry = nullptr;
-
-    if (!a) {
-        return QByteArray();
-    }
-
-    archive_read_support_format_zip(a);
-    archive_read_support_format_all(a);
-
-    QByteArray utf8Path = QFile::encodeName(filePath);
-    int r = archive_read_open_filename(a, utf8Path.constData(), 10240);
-    if (r != ARCHIVE_OK) {
-        archive_read_free(a);
-        return QByteArray();
-    }
-
-    QByteArray result;
-    bool found = false;
-
-    while (archive_read_next_header(a, &entry) == ARCHIVE_OK) {
-        QString entryPath = QString::fromUtf8(archive_entry_pathname(entry));
-            if (entryPath == fixedPagePath) {
-
-            la_int64_t size = archive_entry_size(entry);
-            if (size > 0 && size < 100 * 1024 * 1024) { // 限制100MB
-                result.resize(static_cast<int>(size));
-                la_ssize_t readSize = archive_read_data(a, result.data(), size);
-                if (readSize == size) {
-                    found = true;
-                } else {
-                    // 读取失败，清理并返回
-                    archive_read_free(a);
-                    return QByteArray();
-                }
-            }
-            break;
-        }
-    }
-
-    archive_read_free(a);
-
-    if (!found) {
-        return QByteArray();
-    }
-
-    return result;
+    return readZipEntry(filePath, fixedPagePath, 100 * 1024 * 1024);
 }
 
 QString XpsTextExtractor::findFixedPagePath(const QString &filePath, int pageIndex)
 {
-    Q_UNUSED(filePath) // 当前实现使用标准路径，未来可以解析[Content_Types].xml
-
     if (pageIndex < 0) {
         return QString();
     }
 
-    // XPS标准格式: Documents/1/Pages/{pageNumber}.fpage
-    // pageIndex从0开始，但XPS页面编号通常从1开始
+    // 按 OPC 包结构解析：_rels/.rels -> FixedDocSeq.fdseq -> FixedDoc.fdoc -> PageContent Source。
+    // PageContent 的 Source 可以是任意合法页名（如 Pages/custom-page-1.fpage），
+    // 不能硬编码 Documents/1/Pages/{n}.fpage。
+    const QStringList pagePaths = resolveFixedPagePaths(filePath);
+    if (!pagePaths.isEmpty() && pageIndex < pagePaths.size()) {
+        return pagePaths.at(pageIndex);
+    }
+
+    // 包解析失败或页索引越界时的兜底：常见标准路径（若不存在对应条目会读取为空）
     int pageNumber = pageIndex + 1;
     return QStringLiteral("Documents/1/Pages/%1.fpage").arg(pageNumber);
 }

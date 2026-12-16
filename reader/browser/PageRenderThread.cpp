@@ -857,7 +857,7 @@ bool PageRenderThread::execNextDocOpenTask()
     qCDebug(appLog) << "PageRenderThread::execNextDocOpenTask" << task.convertedFileDir;
     //getDocument出参改为局部变量,由worker带回、主线程回调写回sheet,避免跨线程写sheet成员
     QProcess *process = nullptr;
-    deepin_reader::Document *document = deepin_reader::DocumentFactory::getDocument(task.fileType, filePath, task.convertedFileDir, task.password, &process, error);
+    deepin_reader::Document *document = deepin_reader::DocumentFactory::getDocument(task.fileType, filePath, task.convertedFileDir, task.password, &process, error, task.convertProcess.data());
     task.process = process;
 
     if (nullptr == document) {
@@ -984,6 +984,8 @@ void PageRenderThread::onDocOpenTask(DocOpenTask task, deepin_reader::Document::
     DocSheet *sheet = task.sheet;
     if (nullptr == sheet || !DocSheet::existSheet(sheet) || sheet->uuid() != task.uuid) {
         qCWarning(appLog) << "Sheet no longer alive (or address reused), drop doc open task";
+        if (!task.convertProcess.isNull())
+            task.convertProcess->clearProcess();
         qDeleteAll(pages);
         delete document;
         return;
@@ -991,6 +993,10 @@ void PageRenderThread::onDocOpenTask(DocOpenTask task, deepin_reader::Document::
 
     //getDocument在worker线程创建的QProcess,此处(主线程)写回sheet,消除worker对sheet成员的跨线程写
     sheet->m_process = task.process;
+
+    // 转换任务已完成(或已失败)，释放取消令牌引用，避免主线程与 worker 争用
+    if (!task.convertProcess.isNull())
+        task.convertProcess->clearProcess();
 
     sheet->renderer()->handleOpened(error, document, pages);
     // qCDebug(appLog) << "PageRenderThread::onDocOpenTask() - On doc open task completed";

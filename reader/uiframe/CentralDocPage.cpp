@@ -282,6 +282,8 @@ void CentralDocPage::onOpened(DocSheet *sheet, deepin_reader::Document::Error er
     qCInfo(appLog) << "onOpened";
     if (deepin_reader::Document::FileError == error || deepin_reader::Document::FileDamaged == error || deepin_reader::Document::ConvertFailed == error) {
         qCWarning(appLog) << "Failed to open document:" << sheet->filePath() << "Error:" << error;
+        sheet->closeFindWidget();
+
         m_stackedLayout->removeWidget(sheet);
 
         m_tabBar->removeSheet(sheet);
@@ -435,6 +437,9 @@ bool CentralDocPage::closeSheet(DocSheet *sheet, bool needToBeSaved)
             }
         }
     }
+
+    // 关闭标签前先关闭该标签的搜索框，防止 FindWidget 残留并继续访问即将销毁的 DocSheet
+    sheet->closeFindWidget();
 
     m_stackedLayout->removeWidget(sheet);
 

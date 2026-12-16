@@ -1851,3 +1851,41 @@ TEST_F(TestDocSheet, BUG106171_removeAllAnnotation_emptySheetSucceeds)
     // 打印预览空白修复涉及 removeAllAnnotation：无注释文档移除仍返回成功且不崩溃
     EXPECT_TRUE(m_tester->removeAllAnnotation());
 }
+
+
+/* ========== AT发现问题回归用例 ========== */
+
+// 【AT发现】新文档错误继承旧文档页码和旋转：
+// readLastFileOperation 只应继承缩放比例，不得复制 currentPage/rotation
+TEST_F(TestDocSheet, UT_DocSheet_readLastFileOperation_onlyInheritsScale)
+{
+    // 排除其他用例对共享 fixture 阅读状态的残留影响
+    m_tester->m_operation = SheetOperation();
+
+    QString strPath = UTSOURCEDIR;
+    strPath += "/files/normal.pdf";
+
+    DocSheet *other = new DocSheet(Dr::FileType::PDF, strPath, nullptr);
+    other->m_operation.scaleMode = Dr::ScaleFactorMode;
+    other->m_operation.scaleFactor = 1.75;
+    other->m_operation.currentPage = 5;
+    other->m_operation.rotation = Dr::RotateBy270;
+    other->m_operation.scrollPosition = 0.5f;
+
+    DocSheet::g_sheetList.append(other);
+    DocSheet::g_uuidList.append(QUuid::createUuid().toString());
+    DocSheet::g_lastOperationFile = strPath;
+
+    EXPECT_TRUE(m_tester->readLastFileOperation());
+    EXPECT_EQ(m_tester->m_operation.scaleMode, Dr::ScaleFactorMode);
+    EXPECT_DOUBLE_EQ(m_tester->m_operation.scaleFactor, 1.75);
+    // 页码/旋转/滚动位置必须保持默认值，不能继承上一文档
+    EXPECT_EQ(m_tester->m_operation.currentPage, 1);
+    EXPECT_EQ(m_tester->m_operation.rotation, Dr::RotateBy0);
+    EXPECT_FLOAT_EQ(m_tester->m_operation.scrollPosition, 0.0f);
+
+    DocSheet::g_sheetList.removeAll(other);
+    DocSheet::g_uuidList.removeLast();
+    DocSheet::g_lastOperationFile.clear();
+    delete other;
+}

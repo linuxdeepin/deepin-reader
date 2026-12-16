@@ -1022,7 +1022,7 @@ private:
     QString m_cachedContentHash;
 
 public:
-    QProcess *m_process = nullptr; //当前调用的命令的进程地址
+    QProcess *m_process = nullptr; //当前调用的命令的进程地址(转换任务取消令牌由SheetRenderer持有)
 
     /**
      * @brief The LoadingWidget class 打印时的加载窗口和相关功能

@@ -4,6 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "XpsDocumentAdapter.h"
+#include "PDFModel.h"
+#include "dpdfdoc.h"
+#include "dpdfpage.h"
 #include "XpsTextExtractor.h"
 #include "Model.h"
 #include "ut_defines.h"
@@ -12,6 +15,7 @@
 #include <QFile>
 #include <QImage>
 #include <QPageSize>
+#include <QProcess>
 #include <QTemporaryDir>
 #include <QXmlStreamReader>
 
@@ -519,4 +523,93 @@ TEST_F(TestXpsDocumentAdapter, BUG343541_renderPage_fixedSizeAndGuard)
     EXPECT_TRUE(m_doc->renderPage(0, 100, -1, QRect()).isNull());
     // 负页码（既有用例仅覆盖越界正页码）
     EXPECT_TRUE(m_doc->renderPage(-1, 100, 100, QRect()).isNull());
+}
+
+
+/* ========== AT发现问题回归用例 ========== */
+
+// 【AT发现】合法自定义页名 XPS 可显示但搜索始终无结果：
+// FixedDoc.fdoc 中 PageContent Source 可以是任意合法页名，findFixedPagePath 必须
+// 按 OPC 包结构解析，而不是硬编码 Documents/1/Pages/{n}.fpage
+TEST_F(TestXpsTextExtractor, customPageNamesResolvedFromFixedDoc)
+{
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    const QString customXps = tmpDir.path() + "/custom-pages.xps";
+
+    // 用 normal.xps 构造自定义页名的合法 XPS：页内容不变，仅重命名页部件并更新 FixedDoc
+    QProcess unzip;
+    unzip.setWorkingDirectory(tmpDir.path());
+    unzip.start(QStringLiteral("unzip"), {QStringLiteral("-q"), m_path});
+    ASSERT_TRUE(unzip.waitForFinished());
+    ASSERT_EQ(unzip.exitCode(), 0);
+
+    const QString pagesDir = tmpDir.path() + "/Documents/1/Pages/";
+    ASSERT_TRUE(QFile::rename(pagesDir + "1.fpage", pagesDir + "custom-page-1.fpage"));
+    ASSERT_TRUE(QFile::rename(pagesDir + "2.fpage", pagesDir + "custom-page-2.fpage"));
+
+    QFile fdoc(tmpDir.path() + "/Documents/1/FixedDoc.fdoc");
+    ASSERT_TRUE(fdoc.open(QIODevice::ReadOnly));
+    const QByteArray fdocRaw = fdoc.readAll();
+    fdoc.close();
+    // FixedDoc.fdoc 为 UTF-16LE（可带 BOM），按 UTF-16 解码后替换页名再写回
+    QString fdocXml = QString::fromUtf16(reinterpret_cast<const char16_t *>(fdocRaw.constData()));
+    fdocXml.replace("Pages/1.fpage", "Pages/custom-page-1.fpage");
+    fdocXml.replace("Pages/2.fpage", "Pages/custom-page-2.fpage");
+    ASSERT_TRUE(fdoc.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    const QByteArray utf16(reinterpret_cast<const char *>(fdocXml.utf16()), fdocXml.size() * 2);
+    fdoc.write(utf16);
+    fdoc.close();
+
+    QProcess pack;
+    pack.setWorkingDirectory(tmpDir.path());
+    pack.start(QStringLiteral("cmake"), {QStringLiteral("-E"), QStringLiteral("tar"),
+                                         QStringLiteral("cf"), customXps, QStringLiteral("--format=zip"),
+                                         QStringLiteral(".")});
+    ASSERT_TRUE(pack.waitForFinished());
+    ASSERT_EQ(pack.exitCode(), 0);
+
+    // 自定义页名应被正确解析到实际页部件
+    EXPECT_EQ(XpsTextExtractor::findFixedPagePath(customXps, 0).toStdString(),
+              "Documents/1/Pages/custom-page-1.fpage");
+    EXPECT_EQ(XpsTextExtractor::findFixedPagePath(customXps, 1).toStdString(),
+              "Documents/1/Pages/custom-page-2.fpage");
+    // 越界页不返回有效页部件：对于自定义页名，兜底的标准路径不存在，读取结果为空
+    EXPECT_TRUE(XpsTextExtractor::readFixedPageFromZip(customXps, 2).isEmpty());
+
+    // 页面正文提取应成功（非空），与标准页名文件内容一致
+    EXPECT_FALSE(XpsTextExtractor::readFixedPageFromZip(customXps, 0).isEmpty());
+    EXPECT_FALSE(XpsTextExtractor::readFixedPageFromZip(customXps, 1).isEmpty());
+    const QList<Word> words = XpsTextExtractor::extractWords(customXps, 0);
+    const QList<Word> stdWords = XpsTextExtractor::extractWords(m_path, 0);
+    EXPECT_EQ(words.size(), stdWords.size());
+}
+
+// 【AT发现】XPS 另存 PDF 时页面物理尺寸被放大 33%：
+// XPS 逻辑尺寸 96 DPI，PDF 页面单位 72 DPI，导出时应换算为 points
+TEST_F(TestXpsDocumentAdapter, saveAsExportPdf_usesPointSize)
+{
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    const QString target = tmpDir.path() + "/export-size.pdf";
+    ASSERT_TRUE(m_doc->saveAs(target));
+
+    QFile pdf(target);
+    ASSERT_TRUE(pdf.open(QIODevice::ReadOnly));
+    const QByteArray content = pdf.readAll();
+    const QSizeF logical = m_doc->pageSize(0);
+    const double expectedW = logical.width() * 72.0 / 96.0;
+    const double expectedH = logical.height() * 72.0 / 96.0;
+
+    // 使用 DPdfDoc 固定 72 DPI 读回导出页的实际点尺寸，确认完成 96->72 DPI 换算
+    DPdfDoc pdfDoc(target);
+    ASSERT_TRUE(pdfDoc.isValid());
+    DPdfPage *pdfPage = pdfDoc.page(0, 72, 72); // 页对象由 DPdfDoc 缓存持有，不可外部释放
+    ASSERT_NE(pdfPage, nullptr);
+    const QSizeF exported = pdfPage->sizeF(); // xRes=72 时 sizeF 即页面 points
+    EXPECT_NEAR(exported.width(), expectedW, 2.0);
+    EXPECT_NEAR(exported.height(), expectedH, 2.0);
+    // 确认不是放大的 96 DPI 原始逻辑尺寸
+    EXPECT_LT(exported.width(), logical.width() - 1.0);
+    EXPECT_LT(exported.height(), logical.height() - 1.0);
 }

@@ -22,6 +22,10 @@
 #include <QRectF>
 #include <QApplication>
 #include <QScreen>
+#include <QSharedPointer>
+#include <QMutex>
+
+#include <atomic>
 
 class QColor;
 class QImage;
@@ -244,13 +248,53 @@ public:
     { Q_UNUSED(index) Q_UNUSED(width) Q_UNUSED(height) return QVector<QRectF>(); }
 };
 
+/**
+ * @brief 文档打开/转换任务的取消令牌。
+ * getDocument 在 worker 线程创建 QProcess 并同步等待完成；调用方(主线程)在文档
+ * 关闭/销毁时通过 cancel() 请求终止当前子进程，避免转换期间关闭窗口后被
+ * pandoc/htmltopdf 阻塞至转换结束。
+ * 线程安全：setProcess/clearProcess 由 worker 线程调用，cancel 由主线程调用，
+ * 内部仅保存子进程 pid 并发送 SIGKILL，不跨线程操作 QProcess 对象。
+ */
+class ConvertProcess {
+public:
+    ConvertProcess();
+    ~ConvertProcess();
+
+    /**
+     * @brief setProcess 由 getDocument 在 worker 线程设置当前正在运行的子进程
+     * @param process 当前子进程指针(栈上 QProcess)，nullptr 表示无运行中进程
+     */
+    void setProcess(QProcess *process);
+
+    /**
+     * @brief clearProcess 由 getDocument 在子进程结束后调用
+     */
+    void clearProcess();
+
+    /**
+     * @brief cancel 请求取消：终止正在运行的子进程，并阻止后续阶段继续启动
+     */
+    void cancel();
+
+    bool isCanceled() const;
+
+private:
+    void killProcessLocked();
+
+    mutable QMutex m_mutex;
+    std::atomic<bool> m_canceled {false};
+    qint64 m_pid = 0;
+};
+
 class DocumentFactory
 {
 public:
     static Document *getDocument(const int &fileType, const QString &filePath,
                                  const QString &convertedFileDir, const QString &password,
                                  QProcess **pprocess,
-                                 deepin_reader::Document::Error &error);
+                                 deepin_reader::Document::Error &error,
+                                 ConvertProcess *cancelToken = nullptr);
 };
 
 

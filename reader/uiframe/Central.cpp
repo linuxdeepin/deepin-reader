@@ -397,10 +397,13 @@ void Central::dragEnterEvent(QDragEnterEvent *event)
     auto mimeData = event->mimeData();
     if (mimeData->hasUrls()) {
         // qCDebug(appLog) << "URLs detected in drag event";
-        event->accept();
+        event->acceptProposedAction();
         activateWindow();
-    } else if (mimeData->hasFormat("reader/tabbar")) {
+    } else if (mimeData->hasFormat("deepin_reader/tabbar")) {
         // qCDebug(appLog) << "Tabbar format detected in drag event";
+        // 与 DocTabBar::createMimeDataFromTab / Central::dropEvent 使用同一 MIME 类型，
+        // 否则拖标签到内容区时目标窗口拒绝拖入，释放后按拖出逻辑变成新窗口
+        event->setDropAction(Qt::MoveAction);
         event->accept();
         activateWindow();
     } else {
@@ -408,6 +411,19 @@ void Central::dragEnterEvent(QDragEnterEvent *event)
         event->ignore();
     }
     // qCDebug(appLog) << "Central::dragEnterEvent end";
+}
+
+void Central::dragMoveEvent(QDragMoveEvent *event)
+{
+    auto mimeData = event->mimeData();
+    if (mimeData->hasUrls() || mimeData->hasFormat("deepin_reader/tabbar")) {
+        if (mimeData->hasFormat("deepin_reader/tabbar"))
+            event->setDropAction(Qt::MoveAction);
+        event->accept();
+        activateWindow();
+    } else {
+        event->ignore();
+    }
 }
 
 void Central::dropEvent(QDropEvent *event)

@@ -66,10 +66,21 @@ void SheetRenderer::openFileAsync(const QString &password, const QString &filePa
 
     task.sheet = sheet; //仅供主线程回调路由,worker线程不访问
 
+    // 同一 renderer 可能被重复打开(重新输入密码等)，旧任务取消令牌失效并释放；
+    // 新任务持有独立令牌，DocSheet 析构时调用 cancelConvertProcess 终止转换子进程
+    m_convertProcess = QSharedPointer<deepin_reader::ConvertProcess>::create();
+    task.convertProcess = m_convertProcess;
+
     PageRenderThread::appendTask(task);
     qCDebug(appLog) << "SheetRenderer::openFileAsync end";
 }
 
+void SheetRenderer::cancelConvertProcess()
+{
+    if (!m_convertProcess.isNull())
+        m_convertProcess->cancel();
+    m_convertProcess.reset();
+}
 bool SheetRenderer::opened()
 {
     qCDebug(appLog) << "SheetRenderer::opened start";

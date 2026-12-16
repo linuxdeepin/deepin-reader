@@ -22,7 +22,11 @@
 #include <QTimer>
 #include <QTemporaryFile>
 #include <QLibraryInfo>
+#include <QMutexLocker>
 #include "Global.h"
+
+#include <signal.h>
+#include <sys/types.h>
 
 
 namespace {
@@ -88,12 +92,62 @@ static QString getHtmlToPdfPath() {
 
 }
 namespace deepin_reader {
+
+ConvertProcess::ConvertProcess()
+{
+}
+
+ConvertProcess::~ConvertProcess()
+{
+    cancel();
+}
+
+void ConvertProcess::setProcess(QProcess *process)
+{
+    QMutexLocker locker(&m_mutex);
+    // 注意：调用方(worker 线程)在 waitForStarted 成功后设置，
+    // 此时 QProcess::processId 已有效；主线程可能已提前 cancel，需要立即终止
+    m_pid = process ? static_cast<qint64>(process->processId()) : 0;
+    if (m_pid > 0 && m_canceled.load()) {
+        killProcessLocked();
+    }
+}
+
+void ConvertProcess::clearProcess()
+{
+    QMutexLocker locker(&m_mutex);
+    m_pid = 0;
+}
+
+void ConvertProcess::cancel()
+{
+    m_canceled.store(true);
+    QMutexLocker locker(&m_mutex);
+    killProcessLocked();
+}
+
+bool ConvertProcess::isCanceled() const
+{
+    return m_canceled.load();
+}
+
+void ConvertProcess::killProcessLocked()
+{
+    if (m_pid <= 0)
+        return;
+
+    // 仅向子进程发送信号，不跨线程调用 QProcess 成员（QProcess 非线程安全）；
+    // worker 线程的 waitForFinished 会在子进程退出后返回并调用 clearProcess
+    kill(static_cast<__pid_t>(m_pid), SIGKILL);
+}
+
 deepin_reader::Document *deepin_reader::DocumentFactory::getDocument(const int &fileType,
                                                                      const QString &filePath,
                                                                      const QString &convertedFileDir,
                                                                      const QString &password,
                                                                      QProcess **pprocess,
-                                                                     deepin_reader::Document::Error &error)
+                                                                     deepin_reader::Document::Error &error,
+                                                                     ConvertProcess *cancelToken)
 {
     qCDebug(appLog) << "Creating document handler for type:" << fileType << "file:" << filePath;
 
@@ -142,36 +196,34 @@ deepin_reader::Document *deepin_reader::DocumentFactory::getDocument(const int &
         QString tmpHtmlFilePath = convertedFileDir + "/word/temp.html";
         QString realFilePath = convertedFileDir + "/temp.pdf";
 
-        // QDir convertedDir(convertedFileDir);
-        // if (!convertedDir.exists()) {
-        //     bool flag = convertedDir.mkdir(convertedFileDir);
-        //     qCDebug(appLog) << "创建文件夹" << convertedFileDir << "是否成功？" << flag;
-        // } else {
-        //     qCDebug(appLog) << "文件夹" << convertedFileDir << "已经存在！";
-        // }
-        // qCDebug(appLog) << "targetDoc: " << targetDoc;
-        // qCDebug(appLog) << "tmpHtmlFilePath: " << tmpHtmlFilePath;
-        // qCDebug(appLog) << "realFilePath: " << realFilePath;
-
         QString prefix = INSTALL_PREFIX;
-        // qCDebug(appLog) << "应用安装路径: " << prefix;
+
+        // 任一阶段失败时统一清理：清空取消令牌并避免向调用方返回悬空的进程指针
+        auto failConversion = [&](const QString &message) -> deepin_reader::Document * {
+            qCCritical(appLog) << message;
+            error = deepin_reader::Document::ConvertFailed;
+            if (cancelToken)
+                cancelToken->clearProcess();
+            *pprocess = nullptr;
+            return nullptr;
+        };
 
         QFile file(filePath);
         if (!file.copy(targetDoc)) {
-            qCCritical(appLog) << "Failed to copy file from" << filePath << "to" << targetDoc;
             error = deepin_reader::Document::ConvertFailed;
             *pprocess = nullptr;
+            qCCritical(appLog) << "Failed to copy file from" << filePath << "to" << targetDoc;
             return nullptr;
         }
 
         // Calculate dynamic timeout based on file size
         qint64 fileSizeInMB = file.size() / BYTES_PER_MB;
-        
+
         int unzipTimeout = calculateTimeout(fileSizeInMB, UNZIP_BASE_TIMEOUT, UNZIP_TIMEOUT_PER_MB);
         int pandocTimeout = calculateTimeout(fileSizeInMB, PANDOC_BASE_TIMEOUT, PANDOC_TIMEOUT_PER_MB);
         int htmlToPdfTimeout = calculateTimeout(fileSizeInMB, HTMLTOPDF_BASE_TIMEOUT, HTMLTOPDF_TIMEOUT_PER_MB);
-        
-        qCInfo(appLog) << "File size:" << fileSizeInMB << "MB, Timeouts - unzip:" << unzipTimeout/1000 
+
+        qCInfo(appLog) << "File size:" << fileSizeInMB << "MB, Timeouts - unzip:" << unzipTimeout/1000
                        << "s, pandoc:" << pandocTimeout/1000 << "s, htmltopdf:" << htmlToPdfTimeout/1000 << "s";
 
         //解压的目的是为了让资源文件可以被转换的时候使用到，防止转换后丢失图片等媒体信息
@@ -184,66 +236,58 @@ deepin_reader::Document *deepin_reader::DocumentFactory::getDocument(const int &
         qCDebug(appLog) << "执行命令: unzip" << unzipArgs;
         decompressor.start("unzip", unzipArgs);
         if (!decompressor.waitForStarted()) {
-            qCCritical(appLog) << "Failed to start unzip process for file:" << targetDoc;
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+            return failConversion(QStringLiteral("Failed to start unzip process for file: %1").arg(targetDoc));
         }
-        if (!decompressor.waitForFinished(unzipTimeout)) {
-            qCCritical(appLog) << "Unzip process failed for file:" << targetDoc;
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+        if (cancelToken)
+            cancelToken->setProcess(&decompressor);
+        const bool unzipFinished = decompressor.waitForFinished(unzipTimeout);
+        if (cancelToken)
+            cancelToken->clearProcess();
+        if (!unzipFinished) {
+            return failConversion(QStringLiteral("Unzip process failed for file: %1").arg(targetDoc));
         }
         if (!QDir(convertedFileDir + "/word").exists()) {
-            qCCritical(appLog) << "Unzip failed! Directory not found:" << (convertedFileDir + "/word");
+            return failConversion(QStringLiteral("Unzip failed! Directory not found: %1/word").arg(convertedFileDir));
+        }
+        if (cancelToken && cancelToken->isCanceled()) {
             error = deepin_reader::Document::ConvertFailed;
-            if (!(QProcess::CrashExit == decompressor.exitStatus() && 9 == decompressor.exitCode())) {
-                *pprocess = nullptr;
-            }
+            *pprocess = nullptr;
             return nullptr;
         }
         qCInfo(appLog) << "Document unzipped successfully";
         QTemporaryFile tmpFile(convertedFileDir + "/word/" + QCoreApplication::applicationName() + "_XXXXXX.html");
-        if( tmpFile.open()) { //fix 232871
-             tmpHtmlFilePath = tmpFile.fileName(); // returns the unique file name
-         }
+        if (tmpFile.open()) { //fix 232871
+            tmpHtmlFilePath = tmpFile.fileName(); // returns the unique file name
+        }
+
         // docx -> html
         QProcess converter;
         *pprocess = &converter;
         converter.setWorkingDirectory(convertedFileDir + "/word");
         qCInfo(appLog) << "Converting DOCX to HTML:" << tmpHtmlFilePath;
-        // QFile targetDocFile(targetDoc);
-        // if (targetDocFile.exists()) {
-        //     qCDebug(appLog) << "文档" << targetDocFile.fileName() << "存在！";
-        // } else {
-        //     qCDebug(appLog) << "文档" << targetDocFile.fileName() << "不存在！";
-        // }
         QString pandocDataDir = prefix + "/share/pandoc/data";
         QStringList pandocArgs;
         pandocArgs << targetDoc << "--data-dir=" + pandocDataDir << "-o" << tmpHtmlFilePath;
         qCDebug(appLog) << "执行命令: pandoc" << pandocArgs;
         converter.start("pandoc", pandocArgs);
         if (!converter.waitForStarted()) {
-            qCCritical(appLog) << "Failed to start pandoc conversion process";
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+            return failConversion(QStringLiteral("Failed to start pandoc conversion process"));
         }
-        if (!converter.waitForFinished(pandocTimeout)) {
-            qCCritical(appLog) << "Pandoc conversion process failed";
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+        if (cancelToken)
+            cancelToken->setProcess(&converter);
+        const bool pandocFinished = converter.waitForFinished(pandocTimeout);
+        if (cancelToken)
+            cancelToken->clearProcess();
+        if (!pandocFinished) {
+            return failConversion(QStringLiteral("Pandoc conversion process failed"));
         }
         QFile tmpHtmlFile(tmpHtmlFilePath);
         if (!tmpHtmlFile.exists()) {
-            qCCritical(appLog) << "Pandoc conversion failed! Output file not found:" << tmpHtmlFilePath;
+            return failConversion(QStringLiteral("Pandoc conversion failed! Output file not found: %1").arg(tmpHtmlFilePath));
+        }
+        if (cancelToken && cancelToken->isCanceled()) {
             error = deepin_reader::Document::ConvertFailed;
-            // 转换过程中关闭应用，docsheet被释放，对应的*pprocess已不存在
-            if (!(QProcess::CrashExit == converter.exitStatus() && 9 == converter.exitCode())) {
-                *pprocess = nullptr;
-            }
+            *pprocess = nullptr;
             return nullptr;
         }
         qCInfo(appLog) << "DOCX to HTML conversion completed";
@@ -259,25 +303,24 @@ deepin_reader::Document *deepin_reader::DocumentFactory::getDocument(const int &
         qCDebug(appLog) << "执行命令:" << getHtmlToPdfPath() << htmltopdfArgs;
         converter2.start(getHtmlToPdfPath(), htmltopdfArgs);
         if (!converter2.waitForStarted()) {
-            qCCritical(appLog) << "Failed to start htmltopdf conversion process";
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+            return failConversion(QStringLiteral("Failed to start htmltopdf conversion process"));
         }
-        if (!converter2.waitForFinished(htmlToPdfTimeout)) {
-            qCCritical(appLog) << "Htmltopdf conversion process failed";
-            error = deepin_reader::Document::ConvertFailed;
-            *pprocess = nullptr;
-            return nullptr;
+        if (cancelToken)
+            cancelToken->setProcess(&converter2);
+        const bool htmlToPdfFinished = converter2.waitForFinished(htmlToPdfTimeout);
+        if (cancelToken)
+            cancelToken->clearProcess();
+        if (!htmlToPdfFinished) {
+            return failConversion(QStringLiteral("Htmltopdf conversion process failed"));
         }
 
         QFile realFile(realFilePath);
         if (!realFile.exists()) {
-            qCCritical(appLog) << "Htmltopdf conversion failed! Output file not found:" << realFilePath;
+            return failConversion(QStringLiteral("Htmltopdf conversion failed! Output file not found: %1").arg(realFilePath));
+        }
+        if (cancelToken && cancelToken->isCanceled()) {
             error = deepin_reader::Document::ConvertFailed;
-            if (!(QProcess::CrashExit == converter.exitStatus() && 9 == converter.exitCode())) {
-                *pprocess = nullptr;
-            }
+            *pprocess = nullptr;
             return nullptr;
         }
         qCInfo(appLog) << "HTML to PDF conversion completed";

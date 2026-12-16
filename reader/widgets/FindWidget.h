@@ -10,6 +10,7 @@
 
 #include <DWidget>
 #include <DFloatingWidget>
+#include <QPointer>
 #include <DSearchEdit>
 #include <DIconButton>
 
@@ -39,6 +40,12 @@ public:
      * @param sheet
      */
     void setDocSheet(DocSheet *sheet);
+
+    /**
+     * @brief clearDocSheet
+     * 清空文档对象引用(文档销毁前调用，防止悬空访问)
+     */
+    void clearDocSheet();
 
     /**
      * @brief showPosition
@@ -119,7 +126,7 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
-    DocSheet        *m_docSheet         = nullptr;
+    QPointer<DocSheet> m_docSheet;
     DSearchEdit     *m_pSearchEdit      = nullptr;
     QString          m_lastSearchText; //上一次查找内容
     DIconButton     *m_findPrevButton   = nullptr;

@@ -43,6 +43,12 @@ void FindWidget::setDocSheet(DocSheet *sheet)
     m_docSheet = sheet;
 }
 
+void FindWidget::clearDocSheet()
+{
+    qCDebug(appLog) << "clearDocSheet";
+    m_docSheet.clear();
+}
+
 void FindWidget::updatePosition()
 {
     qCDebug(appLog) << "Updating find widget position, yOffset:" << m_yOff;
