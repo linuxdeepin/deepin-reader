@@ -600,22 +600,22 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivo</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="64"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="65"/>
         <source>Tools</source>
-        <translation type="unfinished">Herramientas</translation>
+        <translation>Herramientas</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="66"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Editar</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="115"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>Mover al principio</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>Mover al final</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>
@@ -785,12 +785,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="161"/>
         <source>It is the first page</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta es la primer pagina</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="166"/>
         <source>It is the last page</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta es la ultima pagina</translation>
     </message>
 </context>
 <context>

@@ -11,7 +11,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="29"/>
         <source>Document Viewer is a tool for reading document files, supporting PDF, DJVU, DOCX etc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Document Viewer este un instrument pentru citirea fișierelor document, cu suport pentru PDF, DJVU, DOCX etc.</translation>
     </message>
 </context>
 <context>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="39"/>
         <source>Format</source>
-        <translation>Format </translation>
+        <translation>Format fișier</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="40"/>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>Conversia a eșuat, verificați dacă fișierul este deteriorat</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
@@ -296,7 +296,7 @@
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="532"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>OK </translation>
+        <translation>Bine</translation>
     </message>
 </context>
 <context>
@@ -354,7 +354,7 @@
         <location filename="../reader/widgets/EncryptionPage.cpp" line="48"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>OK </translation>
+        <translation>Bine</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="92"/>
@@ -414,7 +414,7 @@
     <message>
         <location filename="../reader/widgets/ProgressDialog.cpp" line="22"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>Se convertește</translation>
     </message>
 </context>
 <context>
@@ -430,7 +430,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="20"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvați modificările în "%1"?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="22"/>
@@ -507,24 +507,24 @@
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="57"/>
         <source>This document is trying to connect to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Acest document încearcă să se conecteze la:</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="58"/>
         <source>If you trust the website, click Allow, otherwise click Block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dacă aveți încredere în site, faceți clic pe Permite, altfel faceți clic pe Blochează.</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="61"/>
         <source>Block</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Blochează</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="62"/>
         <source>Allow</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Permite</translation>
     </message>
 </context>
 <context>
@@ -537,7 +537,7 @@
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="85"/>
         <source>Catalog</source>
-        <translation>Catalog</translation>
+        <translation>Cuprins</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="98"/>
@@ -600,22 +600,22 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fişier</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="64"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Afișare</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="65"/>
         <source>Tools</source>
-        <translation type="unfinished">Instrumente</translation>
+        <translation>Instrumente</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="66"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Editați</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="115"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>Deplasați la început</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>Deplasați la sfârșit</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>
@@ -785,12 +785,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="161"/>
         <source>It is the first page</source>
-        <translation type="unfinished"></translation>
+        <translation>Este prima pagină</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="166"/>
         <source>It is the last page</source>
-        <translation type="unfinished"></translation>
+        <translation>Este ultima pagină</translation>
     </message>
 </context>
 <context>
