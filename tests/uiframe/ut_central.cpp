@@ -673,3 +673,34 @@ TEST_F(TestCentral, BUG97761_docPage_signalsWiredNoCrash)
     emit page->sigSheetCountChanged(1);
     SUCCEED();
 }
+
+/* ========== AT发现问题回归用例 ========== */
+
+// 【AT发现】标签拖到另一已有文档窗口内容区会变成第 3 个新窗口：
+// Central::dragEnterEvent 必须接受与 DocTabBar::createMimeDataFromTab 一致的
+// deepin_reader/tabbar MIME，否则目标内容区拒绝拖入
+TEST_F(TestCentral, AT_dragEnterTabbar_acceptsDeepinReaderMime)
+{
+    QMimeData data;
+    data.setData("deepin_reader/tabbar", "test.pdf");
+    data.setData("deepin_reader/uuid", "test-uuid");
+
+    QDragEnterEvent enter(QPoint(1, 1), Qt::MoveAction, &data, Qt::LeftButton, Qt::NoModifier);
+    m_tester->dragEnterEvent(&enter);
+    EXPECT_TRUE(enter.isAccepted());
+
+    QDragMoveEvent move(QPoint(1, 1), Qt::MoveAction, &data, Qt::LeftButton, Qt::NoModifier);
+    m_tester->dragMoveEvent(&move);
+    EXPECT_TRUE(move.isAccepted());
+}
+
+// 对照：旧错误 MIME 类型不应被接受
+TEST_F(TestCentral, AT_dragEnterLegacyReaderMime_ignored)
+{
+    QMimeData data;
+    data.setData("reader/tabbar", "test.pdf");
+
+    QDragEnterEvent enter(QPoint(1, 1), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+    m_tester->dragEnterEvent(&enter);
+    EXPECT_FALSE(enter.isAccepted());
+}

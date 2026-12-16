@@ -130,6 +130,15 @@ SheetBrowser::~SheetBrowser()
     // qCDebug(appLog) << "SheetBrowser destructor started";
     disconnect(this, SIGNAL(sigAddHighLightAnnot(BrowserPage *, QString, QColor)), this, SLOT(onAddHighLightAnnot(BrowserPage *, QString, QColor)));
 
+    // FindWidget 的父对象是窗口而非本控件，若仅等待其自身 deleteLater，
+    // 文档关闭后搜索框仍可能残留并访问已销毁的 DocSheet；析构时同步清理
+    if (!m_findWidget.isNull()) {
+        m_findWidget->clearDocSheet();
+        m_findWidget->hide();
+        m_findWidget->deleteLater();
+        m_findWidget = nullptr;
+    }
+
     qDeleteAll(m_items);
     // qCDebug(appLog) << "Deleted all browser items, count:" << m_items.count();
 
@@ -2120,6 +2129,7 @@ void SheetBrowser::hideFindWidget()
 {
     qCDebug(appLog) << "hideFindWidget";
     if (!m_findWidget.isNull()) {
+        m_findWidget->clearDocSheet();
         m_findWidget->hide();
         m_findWidget->deleteLater();
         m_findWidget = nullptr;

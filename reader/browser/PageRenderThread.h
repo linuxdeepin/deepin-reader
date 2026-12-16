@@ -94,6 +94,7 @@ struct DocOpenTask {//打开文档
     QString convertedFileDir;
     int fileType = 0;            //Dr::FileType
     QProcess *process = nullptr; //getDocument出参,由主线程回调写回sheet->m_process
+    QSharedPointer<deepin_reader::ConvertProcess> convertProcess; //转换取消令牌,worker与主线程共享
 };
 
 struct DocCloseTask {//关闭文档

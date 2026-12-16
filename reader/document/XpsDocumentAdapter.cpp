@@ -509,12 +509,20 @@ bool XpsDocumentAdapter::saveAs(const QString &filePath) const
     const QByteArray filePathUtf8 = filePath.toUtf8();
     const char *cFilePath = filePathUtf8.constData();
 
+    // XPS 逻辑尺寸单位为 1/96 英寸，PDF 页面单位为点(1/72 英寸)，
+    // 需要将 96 DPI 逻辑单位换算为 72 DPI 的 PDF points，否则物理尺寸放大 1.333 倍
+    constexpr double kXpsDpi = 96.0;
+    constexpr double kPdfDpi = 72.0;
+    const double xpsToPoint = kPdfDpi / kXpsDpi;
+
     // Get first page size to determine PDF dimensions (in points, 72 DPI)
-    const QSizeF firstPageSize = m_pageSizes.at(0);
-    if (firstPageSize.isEmpty() || firstPageSize.width() <= 0.0 || firstPageSize.height() <= 0.0) {
-        qCWarning(appLog) << "XPS saveAs: invalid first page size" << firstPageSize;
+    const QSizeF firstLogicalSize = m_pageSizes.at(0);
+    if (firstLogicalSize.isEmpty() || firstLogicalSize.width() <= 0.0 || firstLogicalSize.height() <= 0.0) {
+        qCWarning(appLog) << "XPS saveAs: invalid first page size" << firstLogicalSize;
         return false;
     }
+    const QSizeF firstPageSize(firstLogicalSize.width() * xpsToPoint,
+                               firstLogicalSize.height() * xpsToPoint);
 
     // Create PDF surface with first page dimensions (in points)
     CairoSurfacePtr pdfSurface(cairo_pdf_surface_create(cFilePath,
@@ -529,12 +537,14 @@ bool XpsDocumentAdapter::saveAs(const QString &filePath) const
     for (int pageIndex = 0; pageIndex < pageCount; ++pageIndex) {
         if (pageIndex > 0) {
             // Set size for subsequent pages (they may have different sizes)
-            const QSizeF pageSize = m_pageSizes.at(pageIndex);
-            if (pageSize.isEmpty() || pageSize.width() <= 0.0 || pageSize.height() <= 0.0) {
-                qCWarning(appLog) << "XPS saveAs: invalid page size at index" << pageIndex << pageSize;
+            const QSizeF logicalPageSize = m_pageSizes.at(pageIndex);
+            if (logicalPageSize.isEmpty() || logicalPageSize.width() <= 0.0 || logicalPageSize.height() <= 0.0) {
+                qCWarning(appLog) << "XPS saveAs: invalid page size at index" << pageIndex << logicalPageSize;
                 continue;
             }
-            cairo_pdf_surface_set_size(pdfSurface.get(), pageSize.width(), pageSize.height());
+            cairo_pdf_surface_set_size(pdfSurface.get(),
+                                       logicalPageSize.width() * xpsToPoint,
+                                       logicalPageSize.height() * xpsToPoint);
         }
 
         // Get page object
@@ -565,9 +575,9 @@ bool XpsDocumentAdapter::saveAs(const QString &filePath) const
         cairo_set_source_rgb(context.get(), 1.0, 1.0, 1.0);
         cairo_paint(context.get());
 
-        // Set identity matrix (1:1 mapping from XPS logical units to PDF points)
+        // XPS 逻辑单位(96 DPI) -> PDF points(72 DPI) 缩放矩阵
         cairo_matrix_t matrix;
-        cairo_matrix_init_identity(&matrix);
+        cairo_matrix_init_scale(&matrix, xpsToPoint, xpsToPoint);
         cairo_set_matrix(context.get(), &matrix);
 
         // Enable best quality rendering

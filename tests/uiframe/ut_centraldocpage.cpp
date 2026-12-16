@@ -1531,3 +1531,21 @@ TEST_F(TestCentralDocPage, BUG20978_handleShortcutCtrlMOpensSidebar)
     delete g_docsheet;
     g_docsheet = nullptr;
 }
+
+/* ========== AT发现问题回归用例 ========== */
+
+// 【AT发现】关闭搜索所属标签后搜索框残留并继续搜索导致崩溃：
+// closeSheet 必须在 delete sheet 前调用 closeFindWidget
+TEST_F(TestCentralDocPage, AT_closeSheet_closesFindWidgetBeforeDelete)
+{
+    QString strPath = UTSOURCEDIR;
+    strPath += "/files/normal.pdf";
+    DocSheet *sheet = new DocSheet(Dr::FileType::PDF, strPath, nullptr);
+    m_tester->m_stackedLayout->addWidget(sheet);
+    m_tester->m_tabBar->insertSheet(sheet);
+
+    QSignalSpy findSpy(sheet, SIGNAL(sigFindOperation(const int &)));
+    EXPECT_TRUE(m_tester->closeSheet(sheet, false));
+    // closeFindWidget -> stopSearch 发出 E_FIND_EXIT
+    EXPECT_GE(findSpy.count(), 1);
+}

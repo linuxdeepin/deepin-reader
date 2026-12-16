@@ -50,6 +50,13 @@ public:
                        const QString &convertedFileDir, const QString &uuid, int fileType, DocSheet *sheet);
 
     /**
+     * @brief cancelConvertProcess
+     * 取消当前正在进行的文档打开/转换任务(终止转换子进程)。
+     * 用于 DocSheet 析构时确保 DOCX 转换期间的 pandoc 等子进程被立即终止。
+     */
+    void cancelConvertProcess();
+
+    /**
      * @brief opened
      * 是否已打开
      * @return
@@ -241,6 +248,8 @@ private:
     QMap<QString, int> m_lable2Page;            // 文档下标页码
     deepin_reader::Document *m_document = nullptr;
     QList<deepin_reader::Page *> m_pages;
+    // 当前打开/转换任务的取消令牌，保证任务排队或执行期间与 DocSheet 生命周期解耦
+    QSharedPointer<deepin_reader::ConvertProcess> m_convertProcess;
 };
 
 #endif // SHEETRENDERER_H

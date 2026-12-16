@@ -151,7 +151,16 @@ DocSheet::DocSheet(const Dr::FileType &fileType, const QString &filePath,  QWidg
 DocSheet::~DocSheet()
 {
     qCDebug(appLog) << "正在释放当前 sheet ...";
-    // 结束正在进行的命令process
+    // 销毁前先关闭搜索浮窗，避免其父对象为窗口而残留并访问悬空的 DocSheet
+    closeFindWidget();
+
+    // 取消正在进行的文档打开/转换任务：DOCX 转换可能处于 worker 线程的
+    // getDocument 内部（pandoc 等子进程阻塞等待），此时 m_process 尚未写回，
+    // 必须通过取消令牌终止正在运行的子进程，否则关闭窗口后进程被拖住
+    if (m_renderer)
+        m_renderer->cancelConvertProcess();
+
+    // 结束正在进行的命令process(兼容旧路径)
     if (nullptr != m_process) {
         // qCDebug(appLog) << "m_process is not null";
         __pid_t processid = static_cast<__pid_t>(m_process->processId());
@@ -1874,8 +1883,16 @@ bool DocSheet::readLastFileOperation()
         return false;
     }
 
-    qCInfo(appLog) << __LINE__ << "read config from last operation file: " << filePath;
-    m_operation = sheet->operationRef();
+    // 历史需求只要求新文档继承上一文档的缩放比例(scaleMode/scaleFactor)，
+    // 不应复制 currentPage/rotation/scrollPosition 等阅读位置状态；
+    // 否则从未打开过的文档会错误地显示为上一文档的页码与旋转角度
+    const SheetOperation &last = sheet->operationRef();
+    m_operation.scaleMode = last.scaleMode;
+    m_operation.scaleFactor = last.scaleFactor;
+
+    qCInfo(appLog) << __LINE__ << "read config from last operation file: " << filePath
+                   << "scaleMode=" << m_operation.scaleMode
+                   << "scaleFactor=" << m_operation.scaleFactor;
     return true;
 }
 

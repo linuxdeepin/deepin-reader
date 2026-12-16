@@ -420,3 +420,35 @@ TEST(UT_DocumentFactory_getDocument, BUG304083_docxPipeline_gracefulFailNoCrash)
     EXPECT_EQ(error, Document::FileError);  // 转换产物加载失败（stub FileError）
     EXPECT_EQ(process, nullptr);
 }
+
+
+/* ========== AT发现问题回归用例 ========== */
+
+// 【AT发现】DOCX 转换中关闭窗口后应用进程仍被 pandoc 拖住：
+// ConvertProcess 取消令牌必须在子进程运行期间可被主线程 cancel()，并让后续阶段短路
+TEST(UT_ConvertProcess, cancelBeforeProcessIsNoOp)
+{
+    ConvertProcess token;
+    EXPECT_FALSE(token.isCanceled());
+    token.cancel();
+    EXPECT_TRUE(token.isCanceled());
+    token.clearProcess();
+    token.setProcess(nullptr);
+}
+
+// cancel() 必须真实终止已注册的子进程，使 worker 线程的 waitForFinished 立即返回
+TEST(UT_ConvertProcess, cancelKillsRunningProcess)
+{
+    QProcess process;
+    process.start(QStringLiteral("sleep"), {QStringLiteral("30")});
+    ASSERT_TRUE(process.waitForStarted(3000));
+
+    ConvertProcess token;
+    token.setProcess(&process);
+    token.cancel();
+
+    // 子进程应很快退出（不等满 30s），且以崩溃方式退出
+    EXPECT_TRUE(process.waitForFinished(3000));
+    EXPECT_EQ(process.exitStatus(), QProcess::CrashExit);
+    token.clearProcess();
+}
