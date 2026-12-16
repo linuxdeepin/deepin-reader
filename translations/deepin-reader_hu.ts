@@ -600,22 +600,22 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fájl</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="64"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Megjelenítés</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="65"/>
         <source>Tools</source>
-        <translation type="unfinished">Eszközök</translation>
+        <translation>Eszközök</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="66"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Szerkesztés</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="115"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>Ugrás az elejére</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>Ugrás a végére</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>

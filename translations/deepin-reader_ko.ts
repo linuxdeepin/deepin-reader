@@ -11,7 +11,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="29"/>
         <source>Document Viewer is a tool for reading document files, supporting PDF, DJVU, DOCX etc.</source>
-        <translation type="unfinished"></translation>
+        <translation>문서 뷰어는 PDF, DJVU, DOCX 등의 문서 파일을 읽기 위한 도구입니다.</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../reader/sidebar/BookMarkWidget.cpp" line="206"/>
         <source>Are you sure you want to delete all bookmarks?</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 북마크를 삭제하시겠습니까?</translation>
     </message>
 </context>
 <context>
@@ -245,7 +245,7 @@
     <message>
         <location filename="../reader/uiframe/Central.cpp" line="124"/>
         <source>Documents</source>
-        <translation type="unfinished"></translation>
+        <translation>문서</translation>
     </message>
 </context>
 <context>
@@ -258,7 +258,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>열기 실패</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>변환 실패, 파일이 손상되었는지 확인해 주세요</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
@@ -343,12 +343,12 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="37"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished"></translation>
+        <translation>암호화된 파일입니다. 비밀번호를 입력해 주세요</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="43"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>비밀번호</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="48"/>
@@ -359,7 +359,7 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="92"/>
         <source>Wrong password</source>
-        <translation type="unfinished"></translation>
+        <translation>잘못된 비밀번호</translation>
     </message>
 </context>
 <context>
@@ -398,7 +398,7 @@
     <message>
         <location filename="../reader/sidebar/NotesWidget.cpp" line="174"/>
         <source>Are you sure you want to delete all annotations?</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 어노테이션을 삭제하시겠습니까?</translation>
     </message>
 </context>
 <context>
@@ -414,7 +414,7 @@
     <message>
         <location filename="../reader/widgets/ProgressDialog.cpp" line="22"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>변환 중</translation>
     </message>
 </context>
 <context>
@@ -430,7 +430,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="20"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"에 변경 사항을 저장하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="22"/>
@@ -476,7 +476,7 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="22"/>
         <source>Fit Page</source>
-        <translation type="unfinished"></translation>
+        <translation>페이지 맞춤</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="23"/>
@@ -507,24 +507,24 @@
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="57"/>
         <source>This document is trying to connect to:</source>
-        <translation type="unfinished"></translation>
+        <translation>이 문서가 연결하려고 합니다:</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="58"/>
         <source>If you trust the website, click Allow, otherwise click Block.</source>
-        <translation type="unfinished"></translation>
+        <translation>웹사이트를 신뢰하시면 허용을 클릭하고, 그렇지 않다면 차단을 클릭하세요.</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="61"/>
         <source>Block</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>차단</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="62"/>
         <source>Allow</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>허용</translation>
     </message>
 </context>
 <context>
@@ -600,22 +600,22 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>파일</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="64"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>표시</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="65"/>
         <source>Tools</source>
-        <translation type="unfinished">도구</translation>
+        <translation>도구</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="66"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>편집</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="115"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>처음으로 이동</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>끝으로 이동</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>
@@ -764,7 +764,7 @@
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="190"/>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="209"/>
         <source>Remove all</source>
-        <translation type="unfinished"></translation>
+        <translation>모두 제거</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="204"/>
@@ -785,12 +785,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="161"/>
         <source>It is the first page</source>
-        <translation type="unfinished"></translation>
+        <translation>첫 번째 페이지입니다</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="166"/>
         <source>It is the last page</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막 페이지입니다</translation>
     </message>
 </context>
 <context>
@@ -863,23 +863,23 @@
     <message>
         <location filename="../reader/main.cpp" line="45"/>
         <source>Document File Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>문서 파일 경로.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="46"/>
         <location filename="../reader/main.cpp" line="50"/>
         <source>FilePath</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 경로</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="49"/>
         <source>ThumbnailPath Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>썸네일 경로.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="54"/>
         <source>Generate thumbnail.</source>
-        <translation type="unfinished"></translation>
+        <translation>썸네일 생성.</translation>
     </message>
 </context>
 </TS>

@@ -6,12 +6,12 @@
     <message>
         <location filename="../reader/Application.cpp" line="28"/>
         <source>Document Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳຫຼວດເອກະສານ</translation>
     </message>
     <message>
         <location filename="../reader/Application.cpp" line="29"/>
         <source>Document Viewer is a tool for reading document files, supporting PDF, DJVU, DOCX etc.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວເບິ່ງເອກະສານເປັນເຄື່ອງມືສຳລັບອ່ານໄຟລ໌ເອກະສານ ຮອງຮັບ PDF, DJVU, DOCX ແລະອື່ນໆ.</translation>
     </message>
 </context>
 <context>
@@ -19,92 +19,92 @@
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="31"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>ບ່ອນຢູ່</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="32"/>
         <source>Subject</source>
-        <translation type="unfinished"></translation>
+        <translation>ວັດຖຸ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="33"/>
         <source>Author</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ຂຽນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="34"/>
         <source>Keywords</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຳສຳຄັນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="35"/>
         <source>Producer</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ຜະລິດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="36"/>
         <source>Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ສ້າງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="37"/>
         <source>Time created</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາສ້າງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="38"/>
         <source>Time modified</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາແກ້ໄຂ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="39"/>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="40"/>
         <source>Pages</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="41"/>
         <source>Optimized</source>
-        <translation type="unfinished"></translation>
+        <translation>ທີ່ຖືກປັບປຸງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="42"/>
         <source>Security</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມປອດໄພ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="44"/>
         <source>Page size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດໜ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="45"/>
         <source>File size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຟາຍ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="50"/>
         <source>Basic info</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນພື້ນຖານ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="70"/>
         <source>Unknown</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ຮູ້</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="112"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>ແມ່ນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="112"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່</translation>
     </message>
 </context>
 <context>
@@ -112,12 +112,12 @@
     <message>
         <location filename="../reader/sidebar/BookMarkWidget.cpp" line="50"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/BookMarkWidget.cpp" line="206"/>
         <source>Are you sure you want to delete all bookmarks?</source>
-        <translation type="unfinished"></translation>
+        <translation>ທ່ານແມ່ນແທ້ບໍ່ທີ່ຕ້ອງການລົບບັນທຶກທັງໝົດ?</translation>
     </message>
 </context>
 <context>
@@ -127,19 +127,19 @@
         <location filename="../reader/browser/BrowserMenu.cpp" line="37"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="41"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂ້າມ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="28"/>
         <source>Remove annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບຄໍາອະທິບາຍ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="29"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="58"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="119"/>
         <source>Add annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຄໍາອະທິບາຍ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="32"/>
@@ -147,7 +147,7 @@
         <location filename="../reader/browser/BrowserMenu.cpp" line="70"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="114"/>
         <source>Remove bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="34"/>
@@ -155,89 +155,89 @@
         <location filename="../reader/browser/BrowserMenu.cpp" line="72"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="116"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="45"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>ເນັ້ນສໍາຄັນ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="54"/>
         <source>Remove highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບການເອີ້ນໃຫ້ເຫັນ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="66"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="109"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄົ້ນຫາ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="77"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="125"/>
         <source>Exit fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ອອກຈາກສະແດງຮູບ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="79"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="127"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຮູບ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="82"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="130"/>
         <source>Slide show</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສະແດງຮູບ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="85"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="133"/>
         <source>First page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າທໍາອິດ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="86"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="134"/>
         <source>Previous page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າກ່ອນ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="92"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="140"/>
         <source>Next page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າຕໍ່ໄປ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="93"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="141"/>
         <source>Last page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າສຸດທ້າຍ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="101"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="149"/>
         <source>Rotate left</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທາງ຋ານຍາວ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="102"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="150"/>
         <source>Rotate right</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທາງ຋ານຍາວ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="105"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="153"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມ</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="106"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="154"/>
         <source>Document info</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນເອກະສານ</translation>
     </message>
 </context>
 <context>
@@ -245,7 +245,7 @@
     <message>
         <location filename="../reader/uiframe/Central.cpp" line="124"/>
         <source>Documents</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອກະສານ</translation>
     </message>
 </context>
 <context>
@@ -253,50 +253,50 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="214"/>
         <source>The format is not supported</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບບໍ່ໄດ້ຮັບການສະໜັບສະໜູນ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເປີດບໍ່ສຳເລັດ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
         <source>Please check if the file is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍຂ້ອຍຂໍ້ມູນການກວດສອບວ່າເອກະສານມີຄວາມເສຍຫາຍ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>ການປ່ຽນແປງບໍ່ສຳເລັດ, ກະລຸນາກວດເບິ່ງວ່າຟາຍລ໌ເສຍຫາຍ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດບັນທຶກໄດ້</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="493"/>
         <source>Saved successfully</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກສຳເລັດ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="511"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກເປັນ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="520"/>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="530"/>
         <source>Invalid file name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່ຟາຍລ໌ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="522"/>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="532"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຕົກລົງ</translation>
     </message>
 </context>
 <context>
@@ -304,17 +304,17 @@
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="20"/>
         <source>Drag documents here</source>
-        <translation type="unfinished"></translation>
+        <translation>ດຶງຟາຍລ໌ມາທີ່ນີ້</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="26"/>
         <source>Format supported: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບທີ່ສະໜັບສະໜູນ: %1</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="32"/>
         <source>Select File</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກຟາຍລ໌</translation>
     </message>
 </context>
 <context>
@@ -323,19 +323,19 @@
         <location filename="../reader/uiframe/DocSheet.cpp" line="330"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="358"/>
         <source>The bookmark has been removed</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກໄດ້ຖືກລົບ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/DocSheet.cpp" line="609"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="624"/>
         <source>Please select the text</source>
-        <translation type="unfinished"></translation>
+        <translation>ກະລຸນາເລືອກຂໍ້ຄວາມ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/DocSheet.cpp" line="674"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="683"/>
         <source>The annotation has been removed</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອະທິບາຍໄດ້ຖືກລົບ</translation>
     </message>
 </context>
 <context>
@@ -343,23 +343,23 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="37"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished"></translation>
+        <translation>ຟາຍລ໌ທີ່ຖືກລັບລາຍ, ກະລຸນາປ້ອນລະຫັດຜ່ານ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="43"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະຫັດຜ່ານ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="48"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຕົກລົງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="92"/>
         <source>Wrong password</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະຫັດຜິດ</translation>
     </message>
 </context>
 <context>
@@ -367,12 +367,12 @@
     <message>
         <location filename="../reader/widgets/FindWidget.cpp" line="112"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>ກ່ອນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/FindWidget.cpp" line="119"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕໍ່ໄປ</translation>
     </message>
 </context>
 <context>
@@ -380,12 +380,12 @@
     <message>
         <location filename="../reader/widgets/HandleMenu.cpp" line="20"/>
         <source>Select Text</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກຂໍ້ຄວາມ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/HandleMenu.cpp" line="28"/>
         <source>Hand Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມືມື</translation>
     </message>
 </context>
 <context>
@@ -393,12 +393,12 @@
     <message>
         <location filename="../reader/sidebar/NotesWidget.cpp" line="52"/>
         <source>Add annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຄໍາອະທິບາຍ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/NotesWidget.cpp" line="174"/>
         <source>Are you sure you want to delete all annotations?</source>
-        <translation type="unfinished"></translation>
+        <translation>ທ່ານມັນໃຈບໍວ່າຕ້ອງການລົບການອະທິບາຍທັງໝົດ?</translation>
     </message>
 </context>
 <context>
@@ -406,7 +406,7 @@
     <message>
         <location filename="../reader/widgets/PagingWidget.cpp" line="197"/>
         <source>Invalid page number</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລກທີ່ໜ້າບໍ່ຖືກຕ້ອງ</translation>
     </message>
 </context>
 <context>
@@ -414,7 +414,7 @@
     <message>
         <location filename="../reader/widgets/ProgressDialog.cpp" line="22"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງປ່ຽນ</translation>
     </message>
 </context>
 <context>
@@ -422,7 +422,7 @@
     <message>
         <location filename="../reader/app/DBusObject.cpp" line="94"/>
         <source>Document not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອກະສານບໍ່ໄດ້ບັນທຶກ</translation>
     </message>
 </context>
 <context>
@@ -430,35 +430,35 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="20"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກການປ່ຽນແປງໃສ່ "%1" ບໍ?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="22"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="22"/>
         <source>Discard</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ລົບ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="23"/>
         <source>Save</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="34"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="35"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບ</translation>
     </message>
 </context>
 <context>
@@ -466,27 +466,27 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="20"/>
         <source>Two-Page View</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສະແດງສອງໜ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="21"/>
         <source>1:1 size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດ 1:1</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="22"/>
         <source>Fit Page</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຂົ້າກັບຫນ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="23"/>
         <source>Fit Height</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຂົ້າກັບສູງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="24"/>
         <source>Fit Width</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຂົ້າກັບກວ້າງ</translation>
     </message>
 </context>
 <context>
@@ -494,12 +494,12 @@
     <message>
         <location filename="../reader/sidebar/SearchResWidget.cpp" line="46"/>
         <source>No search results</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ມີຜົນໄດ້ຮັບການຄົ້ນຫາ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SearchResWidget.cpp" line="97"/>
         <source>%1 items found</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 ອິດສະລັດທີ່ພົບໄດ້'</translation>
     </message>
 </context>
 <context>
@@ -507,24 +507,24 @@
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="57"/>
         <source>This document is trying to connect to:</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອກະສານນີ້ກຳລັງພະຍາຍາມເຊື່ອມຕໍ່ກັບ:</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="58"/>
         <source>If you trust the website, click Allow, otherwise click Block.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າທ່ານມັນໃຈບໍ່ວ່າຕ້ອງການອນຸຍາດການເຊື່ອມຕໍ່ກັບເວັ້າທີ່ນີ້, ກະລຸນາເລືອກອນຸຍາດ, ມິໄດ້ກະລຸນາເລືອກບັດບັດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="61"/>
         <source>Block</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ກັ້ນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="62"/>
         <source>Allow</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ອນຸຍາດ</translation>
     </message>
 </context>
 <context>
@@ -532,22 +532,22 @@
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="70"/>
         <source>Thumbnails</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບນ້ອຍ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="85"/>
         <source>Catalog</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນຊີ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="98"/>
         <source>Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="113"/>
         <source>Annotations</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄໍາອະທິບາຍ</translation>
     </message>
 </context>
 <context>
@@ -555,197 +555,197 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="62"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="132"/>
         <source>Exit</source>
-        <translation type="unfinished"></translation>
+        <translation>ອອກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="108"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊ່ວຍເຫຼືອ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="128"/>
         <source>Page up</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂຶ້ນໜ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="129"/>
         <source>Page down</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົງໜ້າ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="113"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="126"/>
         <source>Zoom in</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດລະຄູມາກຂຶ້ນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="127"/>
         <source>Zoom out</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດລະຄູມາກຂຶ້ນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="114"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກເປັນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄຟລ໌</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="64"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສະແດງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="65"/>
         <source>Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="66"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="115"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="116"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="120"/>
         <source>Thumbnails</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບນ້ອຍ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="121"/>
         <source>1:1 size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດ 1:1</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="122"/>
         <source>Fit height</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕິດຕັ້ງຄວາມສູງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="123"/>
         <source>Fit width</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕິດຕັ້ງຄວາມກວ້າງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="124"/>
         <source>Rotate left</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທາງ຋ານຍາວ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="125"/>
         <source>Rotate right</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທາງ຋ານຍາວ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍໄປທີ່ເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍໄປທີ່ສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>
         <source>Select text</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກຂໍ້ຄວາມ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="137"/>
         <source>Hand tool</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມືມື</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="138"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="151"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="141"/>
         <source>Magnifier</source>
-        <translation type="unfinished"></translation>
+        <translation>ມັງກີເຟີ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="143"/>
         <source>Slide show</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສະແດງຮູບ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="144"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຮູບ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="148"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂ້າມ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="149"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕັດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="150"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>ວາງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="152"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>ກູ້ຄືນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="153"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທັງໝົດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="109"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="139"/>
         <source>Add annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຄໍາອະທິບາຍ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="140"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>ເນັ້ນສໍາຄັນ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="142"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄົ້ນຫາ</translation>
     </message>
 </context>
 <context>
@@ -753,23 +753,23 @@
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="180"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂ້າມ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="185"/>
         <source>Remove annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບຄໍາອະທິບາຍ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="190"/>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="209"/>
         <source>Remove all</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບທັງໝົດ</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="204"/>
         <source>Remove bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ລົບບັນທຶກ</translation>
     </message>
 </context>
 <context>
@@ -777,7 +777,7 @@
     <message>
         <location filename="../reader/sidebar/SideBarImageViewModel.cpp" line="121"/>
         <source>Page %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າ %1</translation>
     </message>
 </context>
 <context>
@@ -785,12 +785,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="161"/>
         <source>It is the first page</source>
-        <translation type="unfinished"></translation>
+        <translation>ມັນແມ່ນໜ້າທໍາອິດ</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="166"/>
         <source>It is the last page</source>
-        <translation type="unfinished"></translation>
+        <translation>ມັນແມ່ນໜ້າສຸດທ້າຍ</translation>
     </message>
 </context>
 <context>
@@ -798,48 +798,48 @@
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="14"/>
         <source>New window</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າຕ່າງໃໝ່</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="14"/>
         <source>New tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ໝວດໃໝ່</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="24"/>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="95"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="24"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກເປັນ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="29"/>
         <source>Display in file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງໃນຕິດຕາມຟາຍ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="29"/>
         <source>Magnifer</source>
-        <translation type="unfinished"></translation>
+        <translation>ມັງກີເຟີ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="35"/>
         <source>Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="39"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄົ້ນຫາ</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/TitleMenu.cpp" line="39"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມ</translation>
     </message>
 </context>
 <context>
@@ -847,7 +847,7 @@
     <message>
         <location filename="../reader/uiframe/TitleWidget.cpp" line="20"/>
         <source>Thumbnails</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບນ້ອຍ</translation>
     </message>
 </context>
 <context>
@@ -855,7 +855,7 @@
     <message>
         <location filename="../reader/widgets/TransparentTextEdit.cpp" line="67"/>
         <source>Input limit reached</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳກັດການປ້ອນຂໍ້ມູນບັນທຶກ</translation>
     </message>
 </context>
 <context>
@@ -863,23 +863,23 @@
     <message>
         <location filename="../reader/main.cpp" line="45"/>
         <source>Document File Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນທາງໄຟລ໌ເອກະສານ.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="46"/>
         <location filename="../reader/main.cpp" line="50"/>
         <source>FilePath</source>
-        <translation type="unfinished"></translation>
+        <translation>ທິດສະດີຟາຍ</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="49"/>
         <source>ThumbnailPath Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນທາງໄຟລ໌ຮູບພາບນ້ອຍ.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="54"/>
         <source>Generate thumbnail.</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ້າງຮູບເງົາ.</translation>
     </message>
 </context>
 </TS>

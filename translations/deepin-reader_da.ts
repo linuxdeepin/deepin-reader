@@ -11,7 +11,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="29"/>
         <source>Document Viewer is a tool for reading document files, supporting PDF, DJVU, DOCX etc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumentviser er et værktøj til at læse dokumentfiler og understøtter PDF, DJVU, DOCX m.m.</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../reader/sidebar/BookMarkWidget.cpp" line="206"/>
         <source>Are you sure you want to delete all bookmarks?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil slette alle bogmærker?</translation>
     </message>
 </context>
 <context>
@@ -183,7 +183,7 @@
         <location filename="../reader/browser/BrowserMenu.cpp" line="79"/>
         <location filename="../reader/browser/BrowserMenu.cpp" line="127"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuldskærm</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="82"/>
@@ -245,7 +245,7 @@
     <message>
         <location filename="../reader/uiframe/Central.cpp" line="124"/>
         <source>Documents</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumenter</translation>
     </message>
 </context>
 <context>
@@ -258,7 +258,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="257"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbning mislykkedes</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="259"/>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="261"/>
         <source>Conversion failed, please check if the file is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>Konvertering mislykkedes, tjek venligst om filen er skadet</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="487"/>
@@ -304,12 +304,12 @@
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="20"/>
         <source>Drag documents here</source>
-        <translation type="unfinished"></translation>
+        <translation>Træk dokumenter her</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="26"/>
         <source>Format supported: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Støttet format: %1</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="32"/>
@@ -343,12 +343,12 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="37"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished"></translation>
+        <translation>Krypteret fil, indtast venligst adgangskode</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="43"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Adgangskode</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="48"/>
@@ -359,7 +359,7 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="92"/>
         <source>Wrong password</source>
-        <translation type="unfinished"></translation>
+        <translation>Forkert adgangskode</translation>
     </message>
 </context>
 <context>
@@ -398,7 +398,7 @@
     <message>
         <location filename="../reader/sidebar/NotesWidget.cpp" line="174"/>
         <source>Are you sure you want to delete all annotations?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil slette alle noter?</translation>
     </message>
 </context>
 <context>
@@ -414,7 +414,7 @@
     <message>
         <location filename="../reader/widgets/ProgressDialog.cpp" line="22"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>Konverterer</translation>
     </message>
 </context>
 <context>
@@ -422,7 +422,7 @@
     <message>
         <location filename="../reader/app/DBusObject.cpp" line="94"/>
         <source>Document not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument ikke gemt</translation>
     </message>
 </context>
 <context>
@@ -430,7 +430,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="20"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem ændringerne til "%1"?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="22"/>
@@ -471,12 +471,12 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="21"/>
         <source>1:1 size</source>
-        <translation type="unfinished"></translation>
+        <translation>1:1 størrelse</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="22"/>
         <source>Fit Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Passer side</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="23"/>
@@ -507,24 +507,24 @@
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="57"/>
         <source>This document is trying to connect to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Denne dokument er ved at forbinde til:</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="58"/>
         <source>If you trust the website, click Allow, otherwise click Block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvis du er sikker på webstedet, klik på Tillad, ellers klik på Blokér.</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="61"/>
         <source>Block</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Blokér</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="62"/>
         <source>Allow</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tillad</translation>
     </message>
 </context>
 <context>
@@ -630,7 +630,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="121"/>
         <source>1:1 size</source>
-        <translation type="unfinished"></translation>
+        <translation>1:1 størrelse</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="122"/>
@@ -655,12 +655,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
         <source>Move to the beginning</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt til starten</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
         <source>Move to the end</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt til slutningen</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="136"/>
@@ -690,7 +690,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="63"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="143"/>
@@ -700,7 +700,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="144"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuldskærm</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="148"/>
@@ -764,7 +764,7 @@
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="190"/>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="209"/>
         <source>Remove all</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjern alt</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="204"/>
@@ -785,12 +785,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="161"/>
         <source>It is the first page</source>
-        <translation type="unfinished"></translation>
+        <translation>Det er den første side</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="166"/>
         <source>It is the last page</source>
-        <translation type="unfinished"></translation>
+        <translation>Det er den sidste side</translation>
     </message>
 </context>
 <context>
@@ -863,23 +863,23 @@
     <message>
         <location filename="../reader/main.cpp" line="45"/>
         <source>Document File Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumentfilsti.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="46"/>
         <location filename="../reader/main.cpp" line="50"/>
         <source>FilePath</source>
-        <translation type="unfinished"></translation>
+        <translation>Filsti</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="49"/>
         <source>ThumbnailPath Path.</source>
-        <translation type="unfinished"></translation>
+        <translation>ThumbnailPath-sti.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="54"/>
         <source>Generate thumbnail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Generer thumbnail.</translation>
     </message>
 </context>
 </TS>
