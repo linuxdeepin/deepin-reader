@@ -24,6 +24,21 @@ mkdir -p "${report_path}"
 
 cd "${build_path}"
 
+# ---- 依赖补齐：Qt6 Core5Compat ----
+# debian/control 中 qt6-5compat-dev | libqt5x11extras5-dev 为 alternative 依赖，
+# pbuilder-satisfydepends 对 alternative 的策略是任一分支满足即通过（CI 容器
+# 预装 Qt5 侧 libqt5x11extras5-dev），因此不会主动安装 qt6-5compat-dev；而
+# CMakeLists.txt:205 在 Qt6 构建下硬需要 Qt6Core5Compat，缺失时 CMake 配置
+# 失败（Gerrit-unittest-check #1154/#1155 实锤）。
+# 已有该组件的环境（桌面/集群）自动跳过，零副作用；安装失败仅提示。
+if ls /usr/lib/*/cmake/Qt6Core5Compat/Qt6Core5CompatConfig.cmake >/dev/null 2>&1; then
+    : # already available
+else
+    apt-get install -y --no-install-recommends qt6-5compat-dev >/dev/null 2>&1 \
+        && echo "INFO: installed qt6-5compat-dev for Qt6 build" \
+        || echo "WARNING: failed to install qt6-5compat-dev; cmake configure may fail"
+fi
+
 # Configure project with unit tests and coverage instrumentation enabled
 cmake -DCMAKE_SAFETYTEST_ARG="CMAKE_SAFETYTEST_ARG_ON" \
       -DDOTEST=ON \
