@@ -1,0 +1,46 @@
+behaviors:
+  - feature: F-001
+    behavior: B-001
+    verdict: uncovered
+    evidence:
+      cases: []
+    action: author
+    suggested_case:
+      module: 护眼模式
+      title: 【护眼模式】eye_0 按钮_无护眼模式_可定位与切换
+  - feature: F-001
+    behavior: B-002
+    verdict: uncovered
+    evidence:
+      cases: []
+    action: author
+    suggested_case:
+      module: 护眼模式
+      title: 【护眼模式】eye_1 按钮_经典护眼模式_可定位与切换
+  - feature: F-001
+    behavior: B-003
+    verdict: uncovered
+    evidence:
+      cases: []
+    action: author
+    suggested_case:
+      module: 护眼模式
+      title: 【护眼模式】eye_2 按钮_绿色护眼模式_可定位与切换
+  - feature: F-001
+    behavior: B-004
+    verdict: uncovered
+    evidence:
+      cases: []
+    action: author
+    suggested_case:
+      module: 护眼模式
+      title: 【护眼模式】eye_3 按钮_夜间护眼模式_可定位与切换
+  - feature: F-001
+    behavior: B-005
+    verdict: uncovered
+    evidence:
+      cases: []
+    action: author
+    suggested_case:
+      module: 护眼模式
+      title: 【护眼模式】四按钮依次切换_应用保持响应
