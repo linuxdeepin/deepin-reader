@@ -9,7 +9,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="43"/>
         <source>Document Viewer is a tool for reading document files, supporting %1.</source>
-        <translation>Visor de documentos de Deepin es una herramienta para leer documentos, soporta %1.</translation>
+        <translation>Visor de documentos es una herramienta para leer archivos de documentos y admite %1.</translation>
     </message>
 </context>
 <context>
@@ -120,7 +120,7 @@
     <message>
         <location filename="../reader/sidebar/BookMarkWidget.cpp" line="259"/>
         <source>Are you sure you want to delete all bookmarks?</source>
-        <translation>¿Está seguro de quitar todos los marcadores?</translation>
+        <translation>¿Está seguro de que desea borrar todos los marcadores?</translation>
     </message>
 </context>
 <context>
@@ -135,7 +135,7 @@
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="36"/>
         <source>Remove annotation</source>
-        <translation>Borrar anotación</translation>
+        <translation>Quitar anotación</translation>
     </message>
     <message>
         <location filename="../reader/browser/BrowserMenu.cpp" line="37"/>
@@ -266,12 +266,12 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="298"/>
         <source>Please check if the file is damaged</source>
-        <translation>Por favor verifique si el archivo esta dañado</translation>
+        <translation>Compruebe si el archivo está dañado</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="300"/>
         <source>Conversion failed, please check if the file is damaged</source>
-        <translation>La conversión falló, verifique si el archivo esta dañado</translation>
+        <translation>Error en la conversión. Compruebe si el archivo está dañado</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="591"/>
@@ -281,7 +281,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="597"/>
         <source>Saved successfully</source>
-        <translation>Guardado con éxito</translation>
+        <translation>Guardado correctamente</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="617"/>
@@ -292,7 +292,7 @@
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="627"/>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="638"/>
         <source>Invalid file name</source>
-        <translation>Nombre de archivo inválido</translation>
+        <translation>Nombre de archivo no válido</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="629"/>
@@ -312,7 +312,7 @@
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="39"/>
         <source>Format supported: %1</source>
-        <translation>Formato admitido: %1</translation>
+        <translation>Formatos admitidos: %1</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralNavPage.cpp" line="45"/>
@@ -326,19 +326,19 @@
         <location filename="../reader/uiframe/DocSheet.cpp" line="430"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="465"/>
         <source>The bookmark has been removed</source>
-        <translation>El marcador fue eliminado</translation>
+        <translation>Se quitó el marcador</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/DocSheet.cpp" line="757"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="774"/>
         <source>Please select the text</source>
-        <translation>Por favor seleccione el texto</translation>
+        <translation>Seleccione el texto</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/DocSheet.cpp" line="834"/>
         <location filename="../reader/uiframe/DocSheet.cpp" line="845"/>
         <source>The annotation has been removed</source>
-        <translation>La anotación fue borrada</translation>
+        <translation>Se quitó la anotación</translation>
     </message>
 </context>
 <context>
@@ -346,7 +346,7 @@
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="41"/>
         <source>Encrypted file, please enter the password</source>
-        <translation>Archivo cifrado, por favor ingrese la contraseña</translation>
+        <translation>Archivo cifrado. Introduzca la contraseña</translation>
     </message>
     <message>
         <location filename="../reader/widgets/EncryptionPage.cpp" line="49"/>
@@ -380,7 +380,7 @@
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="22"/>
         <source>Green eye protection</source>
-        <translation>Protección ocular de color verde</translation>
+        <translation>Protección ocular verde</translation>
     </message>
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="23"/>
@@ -432,7 +432,7 @@
     <message>
         <location filename="../reader/sidebar/NotesWidget.cpp" line="229"/>
         <source>Are you sure you want to delete all annotations?</source>
-        <translation>¿Está seguro de borrar todas las anotaciones?</translation>
+        <translation>¿Está seguro de que desea borrar todas las anotaciones?</translation>
     </message>
 </context>
 <context>
@@ -440,7 +440,7 @@
     <message>
         <location filename="../reader/widgets/PagingWidget.cpp" line="251"/>
         <source>Invalid page number</source>
-        <translation>Número de página inválido</translation>
+        <translation>Número de página no válido</translation>
     </message>
 </context>
 <context>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="34"/>
         <source>Restored to last reading position</source>
-        <translation>Restaurado a la última posición de lectura</translation>
+        <translation>Se restauró la última posición de lectura</translation>
     </message>
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="55"/>
@@ -474,7 +474,7 @@
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="76"/>
         <source>Close</source>
-        <translation>cerrar</translation>
+        <translation>Cerrar</translation>
     </message>
 </context>
 <context>
@@ -482,7 +482,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="31"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation>¿Desea guardar los cambios a &quot;%1&quot;?</translation>
+        <translation>¿Desea guardar los cambios en «%1»?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="33"/>
@@ -533,12 +533,12 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="28"/>
         <source>Fit Height</source>
-        <translation>Ajustar a lo alto</translation>
+        <translation>Ajustar al alto</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="29"/>
         <source>Fit Width</source>
-        <translation>Ajustar a lo ancho</translation>
+        <translation>Ajustar al ancho</translation>
     </message>
 </context>
 <context>
@@ -551,7 +551,7 @@
     <message>
         <location filename="../reader/sidebar/SearchResWidget.cpp" line="112"/>
         <source>%1 items found</source>
-        <translation>%1 elementos encontrados</translation>
+        <translation>Se encontraron %1 elementos</translation>
     </message>
 </context>
 <context>
@@ -589,7 +589,7 @@
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="91"/>
         <source>Catalog</source>
-        <translation>Catálogo</translation>
+        <translation>Índice</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="105"/>
@@ -622,12 +622,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="144"/>
         <source>Page up</source>
-        <translation>Página arriba</translation>
+        <translation>Retroceder página</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="145"/>
         <source>Page down</source>
-        <translation>Página abajo</translation>
+        <translation>Avanzar página</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="129"/>
@@ -637,12 +637,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="142"/>
         <source>Zoom in</source>
-        <translation>Acercarse</translation>
+        <translation>Acercar</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="143"/>
         <source>Zoom out</source>
-        <translation>Alejarse</translation>
+        <translation>Alejar</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="130"/>
@@ -657,7 +657,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="73"/>
         <source>Display</source>
-        <translation>Mostrar</translation>
+        <translation>Visualización</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="76"/>
@@ -692,12 +692,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="138"/>
         <source>Fit height</source>
-        <translation>Ajustar a lo alto</translation>
+        <translation>Ajustar al alto</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="139"/>
         <source>Fit width</source>
-        <translation>Ajustar a lo ancho</translation>
+        <translation>Ajustar al ancho</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="140"/>
@@ -722,12 +722,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="148"/>
         <source>Move to the beginning</source>
-        <translation>Mover al principio</translation>
+        <translation>Ir al principio</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="149"/>
         <source>Move to the end</source>
-        <translation>Mover al final</translation>
+        <translation>Ir al final</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="154"/>
@@ -787,7 +787,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="171"/>
         <source>Select all</source>
-        <translation>Seleccionar todos</translation>
+        <translation>Seleccionar todo</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="125"/>
@@ -820,13 +820,13 @@
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="295"/>
         <source>Remove annotation</source>
-        <translation>Borrar anotación</translation>
+        <translation>Quitar anotación</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="301"/>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="323"/>
         <source>Remove all</source>
-        <translation>Borrar todas</translation>
+        <translation>Quitar todas</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SideBarImageListview.cpp" line="318"/>
@@ -847,12 +847,12 @@
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="195"/>
         <source>It is the first page</source>
-        <translation>Esta es la primer pagina</translation>
+        <translation>Es la primera página</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SlidePlayWidget.cpp" line="201"/>
         <source>It is the last page</source>
-        <translation>Esta es la ultima pagina</translation>
+        <translation>Es la última página</translation>
     </message>
 </context>
 <context>
@@ -925,12 +925,12 @@
     <message>
         <location filename="../batch-print/errormessages.cpp" line="11"/>
         <source>CUPS is not available. Please check if the printing service is running.</source>
-        <translation>CUPS no está disponible. Comprueba si el servicio de impresión está en funcionamiento.</translation>
+        <translation>CUPS no está disponible. Compruebe si el servicio de impresión está en funcionamiento.</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="17"/>
         <source>No default printer found. Please set a default printer first.</source>
-        <translation>No se ha encontrado ninguna impresora predeterminada. Por favor, configure primero una impresora predeterminada.</translation>
+        <translation>No se encontró ninguna impresora predeterminada. Configure primero una impresora predeterminada.</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="23"/>
@@ -950,17 +950,17 @@
     <message numerus="yes">
         <location filename="../batch-print/errormessages.cpp" line="40"/>
         <source>All %n file(s) printed successfully.</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>El %n archivo se imprimió correctamente.</numerusform><numerusform>Los %n archivos se imprimieron correctamente.</numerusform><numerusform>Los %n archivos se imprimieron correctamente.</numerusform></translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="46"/>
         <source>%1 file(s) printed successfully, %2 file(s) failed.</source>
-        <translation type="unfinished"/>
+        <translation>%1 archivo(s) se imprimieron correctamente; %2 archivo(s) no se pudieron imprimir.</translation>
     </message>
     <message numerus="yes">
         <location filename="../batch-print/errormessages.cpp" line="52"/>
         <source>All %n file(s) failed to print.</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>No se pudo imprimir el archivo.</numerusform><numerusform>No se pudo imprimir ninguno de los %n archivos.</numerusform><numerusform>No se pudo imprimir ninguno de los %n archivos.</numerusform></translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
@@ -980,7 +980,7 @@
     <message>
         <location filename="../batch-print/notifyclient.cpp" line="37"/>
         <source>and %1 more file(s) failed.</source>
-        <translation>y %1 archivo(s) más fallaron.</translation>
+        <translation>y otros %1 archivo(s) no se pudieron imprimir.</translation>
     </message>
 </context>
 <context>
@@ -988,18 +988,18 @@
     <message>
         <location filename="../reader/main.cpp" line="66"/>
         <source>Document File Path.</source>
-        <translation>Documento Archivo Ruta.</translation>
+        <translation>Ruta del archivo del documento.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="67"/>
         <location filename="../reader/main.cpp" line="71"/>
         <source>FilePath</source>
-        <translation>ArchivoRuta</translation>
+        <translation>RutaArchivo</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="70"/>
         <source>ThumbnailPath Path.</source>
-        <translation>MiniaturaRuta Ruta.</translation>
+        <translation>Ruta de la miniatura.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="75"/>

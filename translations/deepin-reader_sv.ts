@@ -281,7 +281,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="597"/>
         <source>Saved successfully</source>
-        <translation>Sparad</translation>
+        <translation>Sparad utan fel</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="617"/>
