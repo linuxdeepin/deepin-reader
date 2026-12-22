@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -7,6 +7,8 @@
 #include "SheetBrowser.h"
 #include "BrowserPage.h"
 #include "Application.h"
+#include "EyeProtectionManager.h"
+#include "NightFilter.h"
 #include "ddlog.h"
 
 #include <QPainter>
@@ -193,6 +195,8 @@ void BrowserMagniFier::setMagniFierImage(const QImage &image)
 
     painter.setClipPath(clippath);
 
+    EyeProtectionManager *epMgr = EyeProtectionManager::instance();
+
     if (!image.isNull()) {
         // qCDebug(appLog) << "BrowserMagniFier::setMagniFierImage() - Drawing valid image";
         QImage im = image;
@@ -201,11 +205,36 @@ void BrowserMagniFier::setMagniFierImage(const QImage &image)
 
         im.setDevicePixelRatio(1);
 
-        painter.drawImage(0, 0, im.scaled(static_cast<int>(240 * dApp->devicePixelRatio()), static_cast<int>(240 * dApp->devicePixelRatio()), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        QImage scaledImg = im.scaled(static_cast<int>(240 * dApp->devicePixelRatio()), static_cast<int>(240 * dApp->devicePixelRatio()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+        // Night mode: apply NightFilter to match BrowserPage::paint() night rendering
+        if (epMgr->mode() == EyeProtectionManager::Night) {
+            NightFilter::Options opt;
+            opt.imagePolicy = static_cast<NightFilter::ImagePolicy>(epMgr->nightImagePolicy());
+            opt.imageDimFactor = epMgr->nightImageDimFactor();
+            scaledImg = NightFilter::applyPage(scaledImg, QVector<QRectF>(), opt);
+        }
+
+        painter.drawImage(0, 0, scaledImg);
     } else {
         // qCDebug(appLog) << "BrowserMagniFier::setMagniFierImage() - Drawing white background for null image";
         painter.fillRect(this->rect(), Qt::white);
     }
+
+    // Apply eye-protection effect to magnifier area, mirroring BrowserPage::paint()
+    if (epMgr->mode() == EyeProtectionManager::Classic
+            || epMgr->mode() == EyeProtectionManager::Green) {
+        QColor pageBg = epMgr->pageBackgroundColor();
+        painter.setCompositionMode(QPainter::CompositionMode_Multiply);
+        painter.fillRect(this->rect(), pageBg);
+        painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    } else if (epMgr->mode() == EyeProtectionManager::Night) {
+        // Night mode: overlay semi-transparent dark layer, same as BrowserPage::paint()
+        QColor dark = epMgr->pageBackgroundColor();
+        dark.setAlpha(60);
+        painter.fillRect(this->rect(), dark);
+    }
+
     painter.restore();
 
     painter.drawPixmap(this->rect(), QIcon::fromTheme(QString("dr_") + "maganifier").pixmap(QSize(this->width(), this->height())));
