@@ -2071,6 +2071,7 @@ void SheetBrowser::hideFindWidget()
 {
     qCDebug(appLog) << "hideFindWidget";
     if (!m_findWidget.isNull()) {
+        this->window()->removeEventFilter(m_findWidget);
         m_findWidget->hide();
         m_findWidget->deleteLater();
         m_findWidget = nullptr;
