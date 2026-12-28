@@ -482,7 +482,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="31"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation>Spara ändringarna i ”%1”?</translation>
+        <translation>Vill du spara ändringarna i ”%1”?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="33"/>
@@ -988,7 +988,7 @@
     <message>
         <location filename="../reader/main.cpp" line="66"/>
         <source>Document File Path.</source>
-        <translation>Dokumentets sökväg.</translation>
+        <translation>Dokumentets filsökväg.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="67"/>
