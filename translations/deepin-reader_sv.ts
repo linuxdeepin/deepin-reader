@@ -281,7 +281,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="597"/>
         <source>Saved successfully</source>
-        <translation>Sparad utan fel</translation>
+        <translation>Dokumentet sparades</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="617"/>
@@ -792,7 +792,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="125"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="157"/>
