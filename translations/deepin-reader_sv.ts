@@ -385,7 +385,7 @@
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="23"/>
         <source>Night eye protection</source>
-        <translation>Nattläge för ögonskydd</translation>
+        <translation>Nattläge med ögonskydd</translation>
     </message>
 </context>
 <context>
@@ -528,17 +528,17 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="27"/>
         <source>Fit Page</source>
-        <translation>Anpassa sida</translation>
+        <translation>Anpassa till sida</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="28"/>
         <source>Fit Height</source>
-        <translation>Anpassa höjd</translation>
+        <translation>Anpassa till höjd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="29"/>
         <source>Fit Width</source>
-        <translation>Anpassa bredd</translation>
+        <translation>Anpassa till bredd</translation>
     </message>
 </context>
 <context>
@@ -692,12 +692,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="138"/>
         <source>Fit height</source>
-        <translation>Anpassa höjd</translation>
+        <translation>Anpassa till höjd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="139"/>
         <source>Fit width</source>
-        <translation>Anpassa bredd</translation>
+        <translation>Anpassa till bredd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="140"/>
@@ -965,7 +965,7 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation>Skriv ut flera dokument utan dialogruta</translation>
+        <translation>Skriv ut flera dokument tyst</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
