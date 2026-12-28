@@ -1,0 +1,56 @@
+run:
+  app: deepin-reader
+  repo: https://github.com/linuxdeepin/deepin-reader
+  base: 6b02865a
+  head: fc7177af
+  mode: author
+  date: 2026-12-03
+  env: headless
+changes:
+  - commit: fc7177af
+    files:
+      - reader/eyeprotection/EyeProtectionAction.cpp
+    symbols:
+      - EyeProtectionAction::initWidget
+    ui_signals:
+      - accessible_name
+affected_features:
+  - id: F-001
+    name: 护眼模式按钮 AT-SPI 可定位性
+    confidence: confirmed
+    evidence:
+      - "reader/eyeprotection/EyeProtectionAction.cpp:65"
+      - "commit fc7177af"
+    behavior_points:
+      - id: B-001
+        text: eye_0 按钮（无护眼模式）可通过 AT-SPI accessible name 定位
+        observable: element
+        ui_elements:
+          - eye_0
+      - id: B-002
+        text: eye_1 按钮（经典护眼模式）可通过 AT-SPI accessible name 定位
+        observable: element
+        ui_elements:
+          - eye_1
+      - id: B-003
+        text: eye_2 按钮（绿色护眼模式）可通过 AT-SPI accessible name 定位
+        observable: element
+        ui_elements:
+          - eye_2
+      - id: B-004
+        text: eye_3 按钮（夜间护眼模式）可通过 AT-SPI accessible name 定位
+        observable: element
+        ui_elements:
+          - eye_3
+      - id: B-005
+        text: 点击各护眼模式按钮后切换对应模式，应用保持响应
+        observable: state
+        ui_elements:
+          - eye_0
+          - eye_1
+          - eye_2
+          - eye_3
+    existing_cases: []
+    ui_observation_required: false
+unmapped: []
+skipped: []

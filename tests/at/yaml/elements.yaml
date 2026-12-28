@@ -167,3 +167,15 @@ elements:
   n256:
     name: 跟随系统
     role: menu item
+  eye_0:
+    name: eye_0
+    role: push button
+  eye_1:
+    name: eye_1
+    role: push button
+  eye_2:
+    name: eye_2
+    role: push button
+  eye_3:
+    name: eye_3
+    role: push button

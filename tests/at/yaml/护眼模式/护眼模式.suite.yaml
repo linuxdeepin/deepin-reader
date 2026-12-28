@@ -1,0 +1,55 @@
+name: 护眼模式_suite
+app: deepin-reader
+description: '护眼模式按钮 AT-SPI 可定位性与模式切换验证'
+module: 护眼模式
+tags: []
+fast_fail: false
+env_check: []
+setup:
+- action: session_start
+  command: pkill -9 -x deepin-reader || true; sleep 1; rm -rf ~/.local/share/deepin/deepin-reader ~/.config/deepin/deepin-reader ~/.cache/deepin/deepin-reader; deepin-reader ${TEST_FILES_DIR}/normal.pdf
+  wait: 3.0
+suites:
+- id: suite_eye_protection_s1
+  name: 护眼模式 — 四按钮可定位与模式切换
+  description: '验证护眼模式4个按钮(eye_0~eye_3)可通过 AT-SPI accessible name 定位并点击切换'
+  tags: []
+  steps:
+  - action: dtk_main_menu
+  - action: assert_element
+    selector:
+      name: eye_0
+  - action: mouse_click
+    selector:
+      name: eye_0
+    wait: 1.0
+  - action: assert_element
+    selector:
+      name: eye_1
+  - action: mouse_click
+    selector:
+      name: eye_1
+    wait: 1.0
+  - action: assert_element
+    selector:
+      name: eye_2
+  - action: mouse_click
+    selector:
+      name: eye_2
+    wait: 1.0
+  - action: assert_element
+    selector:
+      name: eye_3
+  - action: mouse_click
+    selector:
+      name: eye_3
+    wait: 1.0
+  - action: keyboard_press
+    key: escape
+    wait: 1.0
+  assert_steps:
+  - action: assert_element
+    selector:
+      name: pageEdit
+teardown:
+- action: session_stop
