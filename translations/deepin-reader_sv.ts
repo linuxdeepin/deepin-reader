@@ -261,7 +261,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="296"/>
         <source>Open failed</source>
-        <translation>Det gick inte att öppna</translation>
+        <translation>Det gick inte att öppna dokumentet</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="298"/>
@@ -518,7 +518,7 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="25"/>
         <source>Two-Page View</source>
-        <translation>Tvåsidig vy</translation>
+        <translation>Tvåsidorsvy</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="26"/>
@@ -988,7 +988,7 @@
     <message>
         <location filename="../reader/main.cpp" line="66"/>
         <source>Document File Path.</source>
-        <translation>Dokumentets filsökväg.</translation>
+        <translation>Dokumentfilens sökväg.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="67"/>
