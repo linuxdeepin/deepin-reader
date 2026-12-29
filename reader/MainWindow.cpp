@@ -670,12 +670,21 @@ void MainWindow::onUpdateTitleLabelRect()
 
     QWidget *titleLabel = m_central->docPage()->getTitleLabel();
 
-    int titleWidth = this->width() - m_central->titleWidget()->width() - titlebar()->buttonAreaWidth() - 60;
+    // 用 titleWidget 的 sizeHint 而非当前宽度反推:当前宽度是标题栏布局的结果,而 setFixedWidth
+    // 又会触发重新布局,二者互相追逐,窗口较窄(标题栏放不下)时永不收敛,主线程持续满载
+    int titleWidth = this->width() - m_central->titleWidget()->sizeHint().width() - titlebar()->buttonAreaWidth() - 60;
 
-    if (titleWidth > 0) {
-        qCDebug(appLog) << "MainWindow::onUpdateTitleLabelRect() - Setting title label width";
-        titleLabel->setFixedWidth(titleWidth);
+    if (titleWidth <= 0)
+        return;
+
+    // 宽度未变化则不再 setFixedWidth,避免无意义的重新布局
+    if (titleLabel->minimumWidth() == titleWidth) {
+        qCDebug(appLog) << "MainWindow::onUpdateTitleLabelRect() - Title label width unchanged";
+        return;
     }
+
+    qCDebug(appLog) << "MainWindow::onUpdateTitleLabelRect() - Setting title label width";
+    titleLabel->setFixedWidth(titleWidth);
     qCDebug(appLog) << "MainWindow::onUpdateTitleLabelRect() - Title label update completed";
 }
 

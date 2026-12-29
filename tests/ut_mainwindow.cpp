@@ -9,6 +9,7 @@
 #include "SheetRenderer.h"
 #include "Central.h"
 #include "CentralDocPage.h"
+#include "TitleWidget.h"
 
 #include <DGuiApplicationHelper>
 
@@ -215,6 +216,26 @@ TEST_F(TestMainWindow, testonDelayInit)
 TEST_F(TestMainWindow, testonUpdateTitleLabelRect)
 {
     m_tester->onUpdateTitleLabelRect();
+}
+
+TEST_F(TestMainWindow, testonUpdateTitleLabelRectIgnoresTitleWidgetWidth)
+{
+    Central *central = qobject_cast<Central *>(m_tester1->centralWidget());
+    ASSERT_NE(central, nullptr);
+    ASSERT_NE(central->titleWidget(), nullptr);
+
+    QWidget *titleLabel = central->docPage()->getTitleLabel();
+    ASSERT_NE(titleLabel, nullptr);
+
+    m_tester1->onUpdateTitleLabelRect();
+    int width = titleLabel->minimumWidth();
+    ASSERT_GT(width, 0);
+
+    // titleWidget 当前宽度是标题栏布局的结果,标题宽度若随之变化,会与 setFixedWidth 互相触发形成死循环
+    central->titleWidget()->resize(central->titleWidget()->width() + 100, central->titleWidget()->height());
+    m_tester1->onUpdateTitleLabelRect();
+
+    EXPECT_EQ(titleLabel->minimumWidth(), width);
 }
 
 TEST_F(TestMainWindow, testupdateOrderWidgets)
