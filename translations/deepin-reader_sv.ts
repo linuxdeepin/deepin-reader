@@ -965,7 +965,7 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation>Skriv ut flera dokument tyst</translation>
+        <translation>Skriv ut flera dokument utan dialogrutor</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
