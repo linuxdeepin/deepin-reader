@@ -109,7 +109,7 @@ void SearchResWidget::addSearchsItem(const int &pageIndex, const QString &text, 
     ImagePageInfo_t tImagePageInfo;
     tImagePageInfo.pageIndex = pageIndex;
     tImagePageInfo.strcontents = text;
-    tImagePageInfo.strSearchcount = tr("%1 items found").arg(resultNum);
+    tImagePageInfo.strSearchcount = tr("%n items found", nullptr, resultNum);
     m_pImageListView->getImageModel()->insertPageIndex(tImagePageInfo);
 
     if (m_stackLayout->currentIndex() != SEARCH_INDEX) {
