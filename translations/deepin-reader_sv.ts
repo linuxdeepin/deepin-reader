@@ -261,7 +261,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="296"/>
         <source>Open failed</source>
-        <translation>Det gick inte att öppna</translation>
+        <translation>Det gick inte att öppna dokumentet</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="298"/>
@@ -281,7 +281,7 @@
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="597"/>
         <source>Saved successfully</source>
-        <translation>Sparad utan fel</translation>
+        <translation>Dokumentet sparades</translation>
     </message>
     <message>
         <location filename="../reader/uiframe/CentralDocPage.cpp" line="617"/>
@@ -385,7 +385,7 @@
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="23"/>
         <source>Night eye protection</source>
-        <translation>Nattläge för ögonskydd</translation>
+        <translation>Nattläge med ögonskydd</translation>
     </message>
 </context>
 <context>
@@ -482,7 +482,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="31"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation>Spara ändringarna i ”%1”?</translation>
+        <translation>Vill du spara ändringarna i ”%1”?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="33"/>
@@ -518,7 +518,7 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="25"/>
         <source>Two-Page View</source>
-        <translation>Tvåsidig vy</translation>
+        <translation>Tvåsidorsvy</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="26"/>
@@ -528,17 +528,17 @@
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="27"/>
         <source>Fit Page</source>
-        <translation>Anpassa sida</translation>
+        <translation>Anpassa till sida</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="28"/>
         <source>Fit Height</source>
-        <translation>Anpassa höjd</translation>
+        <translation>Anpassa till höjd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ScaleMenu.cpp" line="29"/>
         <source>Fit Width</source>
-        <translation>Anpassa bredd</translation>
+        <translation>Anpassa till bredd</translation>
     </message>
 </context>
 <context>
@@ -692,12 +692,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="138"/>
         <source>Fit height</source>
-        <translation>Anpassa höjd</translation>
+        <translation>Anpassa till höjd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="139"/>
         <source>Fit width</source>
-        <translation>Anpassa bredd</translation>
+        <translation>Anpassa till bredd</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="140"/>
@@ -792,7 +792,7 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="125"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="157"/>
@@ -965,7 +965,7 @@
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation>Skriv ut flera dokument utan dialogruta</translation>
+        <translation>Skriv ut flera dokument utan dialogrutor</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
@@ -988,7 +988,7 @@
     <message>
         <location filename="../reader/main.cpp" line="66"/>
         <source>Document File Path.</source>
-        <translation>Dokumentets sökväg.</translation>
+        <translation>Dokumentfilens sökväg.</translation>
     </message>
     <message>
         <location filename="../reader/main.cpp" line="67"/>

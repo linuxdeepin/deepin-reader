@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pl">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
 <context>
     <name>Application</name>
     <message>
@@ -11,7 +9,7 @@
     <message>
         <location filename="../reader/Application.cpp" line="43"/>
         <source>Document Viewer is a tool for reading document files, supporting %1.</source>
-        <translation>Przeglądarka dokumentów to narzędzie umożliwiające odczytywanie dokumentów, obsługująca %1.</translation>
+        <translation>Przeglądarka dokumentów to narzędzie umożliwiające odczytywanie dokumentów, obsługujące %1.</translation>
     </message>
 </context>
 <context>
@@ -64,7 +62,7 @@
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="44"/>
         <source>Pages</source>
-        <translation>Ilość stron</translation>
+        <translation>Liczba stron</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="45"/>
@@ -89,7 +87,7 @@
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="61"/>
         <source>Warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ostrzeżenia</translation>
     </message>
     <message>
         <location filename="../reader/widgets/AttrScrollWidget.cpp" line="67"/>
@@ -372,22 +370,22 @@
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="20"/>
         <source>No eye protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak ochrony oczu</translation>
     </message>
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="21"/>
         <source>Classic eye protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasyczna ochrona oczu</translation>
     </message>
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="22"/>
         <source>Green eye protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Zielona ochrona oczu</translation>
     </message>
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="23"/>
         <source>Night eye protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Nocna ochrona oczu</translation>
     </message>
 </context>
 <context>
@@ -395,7 +393,7 @@
     <message>
         <location filename="../reader/eyeprotection/EyeProtectionAction.cpp" line="48"/>
         <source>Eye protection mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Tryb ochrony oczu</translation>
     </message>
 </context>
 <context>
@@ -421,7 +419,7 @@
     <message>
         <location filename="../reader/widgets/HandleMenu.cpp" line="33"/>
         <source>Hand Tool</source>
-        <translation>Przesuwaj ręką</translation>
+        <translation>Przesuwanie ręką</translation>
     </message>
 </context>
 <context>
@@ -466,17 +464,17 @@
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="34"/>
         <source>Restored to last reading position</source>
-        <translation type="unfinished"></translation>
+        <translation>Przywrócono poprzednią pozycję czytania</translation>
     </message>
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="55"/>
         <source>Jump to first page</source>
-        <translation type="unfinished"></translation>
+        <translation>Skocz do pierwszej strony</translation>
     </message>
     <message>
         <location filename="../reader/widgets/RestoreTipWidget.cpp" line="76"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij</translation>
     </message>
 </context>
 <context>
@@ -484,7 +482,7 @@
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="31"/>
         <source>Save the changes to &quot;%1&quot;?</source>
-        <translation>Czy chcesz zapisać zmiany jako %1?</translation>
+        <translation>Czy chcesz zapisać zmiany w &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SaveDialog.cpp" line="33"/>
@@ -566,13 +564,13 @@
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="65"/>
         <source>If you trust the website, click Allow, otherwise click Block.</source>
-        <translation>Jeśli ufasz tej witrynie, kliknij Zezwól, w innym wypadku kliknij Blokuj</translation>
+        <translation>Jeśli ufasz tej witrynie, kliknij Zezwól, w innym wypadku kliknij Zablokuj.</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="68"/>
         <source>Block</source>
         <comment>button</comment>
-        <translation>Blokuj</translation>
+        <translation>Zablokuj</translation>
     </message>
     <message>
         <location filename="../reader/widgets/SecurityDialog.cpp" line="69"/>
@@ -591,7 +589,7 @@
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="91"/>
         <source>Catalog</source>
-        <translation>Katalog</translation>
+        <translation>Spis treści</translation>
     </message>
     <message>
         <location filename="../reader/sidebar/SheetSidebar.cpp" line="105"/>
@@ -654,22 +652,22 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="70"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="73"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="76"/>
         <source>Tools</source>
-        <translation type="unfinished">Narzędzia</translation>
+        <translation>Narzędzia</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="79"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytuj</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="131"/>
@@ -714,12 +712,12 @@
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="146"/>
         <source>Scroll up one line</source>
-        <translation>Scroll up one line</translation>
+        <translation>Przewiń jeden wiersz w górę</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="147"/>
         <source>Scroll down one line</source>
-        <translation>Scroll down one line</translation>
+        <translation>Przewiń jeden wiersz w dół</translation>
     </message>
     <message>
         <location filename="../reader/widgets/ShortCutShow.cpp" line="148"/>
@@ -919,7 +917,7 @@
     <message>
         <location filename="../reader/widgets/TransparentTextEdit.cpp" line="74"/>
         <source>Input limit reached</source>
-        <translation>Osiągnięto limit wejściowy</translation>
+        <translation>Osiągnięto limit znaków</translation>
     </message>
 </context>
 <context>
@@ -927,70 +925,62 @@
     <message>
         <location filename="../batch-print/errormessages.cpp" line="11"/>
         <source>CUPS is not available. Please check if the printing service is running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer CUPS jest niedostępny. Sprawdź, czy usługa drukowania jest włączona.</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="17"/>
         <source>No default printer found. Please set a default printer first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie znaleziono domyślnej drukarki. Proszę ustawić urządzenie domyślne.</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="23"/>
         <source>Failed to convert file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się skonwertować: %1</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="29"/>
         <source>Failed to print file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się wydrukować: %1</translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="35"/>
         <source>Batch Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Drukowanie zbiorowe</translation>
     </message>
     <message numerus="yes">
         <location filename="../batch-print/errormessages.cpp" line="40"/>
         <source>All %n file(s) printed successfully.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>Wydrukowano pomyślnie %1 plik.</numerusform><numerusform>Wydrukowano pomyślnie %n pliki.</numerusform><numerusform>Wydrukowano pomyślnie %n plików.</numerusform><numerusform>Wydrukowano pomyślnie %n plików.</numerusform></translation>
     </message>
     <message>
         <location filename="../batch-print/errormessages.cpp" line="46"/>
         <source>%1 file(s) printed successfully, %2 file(s) failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wydrukowano pomyślnie %1 plików, %2 napotkały błąd.</translation>
     </message>
     <message numerus="yes">
         <location filename="../batch-print/errormessages.cpp" line="52"/>
         <source>All %n file(s) failed to print.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>Nie udało się wydrukować %n strony</numerusform><numerusform>Nie udało się wydrukować %n stron</numerusform><numerusform>Nie udało się wydrukować %n stron</numerusform><numerusform>Nie udało się wydrukować %n stron</numerusform></translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="33"/>
         <source>Batch print documents silently</source>
-        <translation type="unfinished"></translation>
+        <translation>Drukowanie dokumentów w tle</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="36"/>
         <source>Document files to print</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumenty do wydruku</translation>
     </message>
     <message>
         <location filename="../batch-print/main.cpp" line="43"/>
         <source>No files specified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie wybrano plików.</translation>
     </message>
     <message>
         <location filename="../batch-print/notifyclient.cpp" line="37"/>
         <source>and %1 more file(s) failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>a %1 napotkały błąd.</translation>
     </message>
 </context>
 <context>
